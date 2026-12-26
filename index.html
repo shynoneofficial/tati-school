@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tati School Safe</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f5f9;color:#111}
+header{background:#0b6e4f;color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;font-size:14px}
+.chat{background:#ffcc00;padding:12px;text-align:center;font-weight:bold;cursor:pointer}
+.wrap{padding:16px;max-width:600px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input,select,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#0b6e4f;color:#fff;border:none;font-weight:bold;cursor:pointer}
+button.red{background:#d90429}
+button.orange{background:#f77f00}
+button.blue{background:#1565c0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{padding:22px 10px;font-size:17px}
+.hidden{display:none}
+.dot{width:16px;height:16px;border-radius:50%;background:#2ecc71;display:inline-block}
+.warn{background:#ffe5e5;border:2px solid #d90429;padding:10px;border-radius:10px}
+.small{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<header><h1>Tati School Safe</h1><p>My Child • Orders • Safe Pick-Up • Emergency • Alerts</p></header>
+<div class="chat" onclick="show('chat')">💬 Chat Mahala - FREE</div>
+
+<div class="wrap">
+<div id="home">
+  <div class="card">
+    <h3>Register My Child</h3>
+    <input id="cname" placeholder="Child full name">
+    <input id="cclass" placeholder="Class e.g. Grade 5B">
+    <input id="school" placeholder="School name">
+    <input id="pname" placeholder="Parent name">
+    <input id="pphone" placeholder="Parent phone - live number">
+    <button onclick="saveChild()">SAVE MY CHILD</button>
+    <p id="saved" class="small"></p>
+  </div>
+  <div class="grid">
+    <button class="big blue" onclick="show('child')">1. MY CHILD</button>
+    <button class="big" onclick="show('orders')">2. ORDERS</button>
+    <button class="big orange" onclick="show('pickup')">3. SAFE PICK-UP</button>
+    <button class="big red" onclick="show('emergency')">4. EMERGENCY + MEDICAL</button>
+    <button class="big" style="background:#6a1b9a" onclick="show('alerts')">5. ALERTS</button>
+    <button class="big" style="background:#333" onclick="show('teacher')">TEACHER / PRINCIPAL</button>
+  </div>
+</div>
+
+<div id="child" class="hidden card">
+  <h3>My Child</h3>
+  <p><span class="dot"></span> <b id="childName">Child</b> Arrived: <span id="arrived">07:42</span> | Left: --</p>
+  <label>Expected home time today</label><input type="time" id="expected" value="15:00">
+  <button onclick="alert('Im Safe sent to parent')">I'M SAFE - I'll be home on time</button>
+  <button class="orange" onclick="alert('Parent: Child not arrived. Sick at home or left home?')">NOT ARRIVED ALERT 08:15</button>
+  <button class="red" onclick="sos()">SOS - SEND MY LOCATION</button>
+  <p class="small">Attendance: Present today. Late/Bunking alert is private to parent only.</p>
+  <button onclick="show('home')">BACK</button>
+</div>
+
+<div id="orders" class="hidden card">
+  <h3>Orders</h3>
+  <h4>Uniform Order</h4>
+  <select id="item"><option>Shirt</option><option>Trouser</option><option>Dress</option><option>Jersey</option><option>Skirt</option><option>Tracksuit</option></select>
+  <select id="size"><option>Size 5-6</option><option>Size 7-8</option><option>Size 9-10</option><option>Size 11-12</option><option>Size 13-14</option><option>Small</option><option>Medium</option><option>Large</option></select>
+  <input id="qty" type="number" value="1" min="1">
+  <button onclick="order('Uniform')">ORDER UNIFORM</button>
+  <h4>Student Card Order</h4>
+  <input type="file" accept="image/*" id="photo">
+  <button class="blue" onclick="order('Student Card')">ORDER STUDENT CARD</button>
+  <div id="orderList"></div>
+  <button onclick="show('home')">BACK</button>
+</div>
+
+<div id="pickup" class="hidden card">
+  <h3>Safe Pick-Up</h3>
+  <input id="fetchName" placeholder="Who can fetch my child? Full name">
+  <input id="fetchRel" placeholder="Relationship e.g. Aunt">
+  <input type="file" accept="image/*">
+  <button onclick="alert('Approved person saved for security')">ADD APPROVED PERSON</button>
+  <h4>Going to Friend's Home</h4>
+  <input id="friend" placeholder="Friend name and address">
+  <button class="orange" onclick="alert('Request sent to parent: Approve YES / NO')">REQUEST PARENT APPROVAL</button>
+  <button onclick="show('home')">BACK</button>
+</div>
+
+<div id="emergency" class="hidden card">
+  <h3>Emergency + Medical</h3>
+  <input id="ephone" placeholder="Emergency contact - live number">
+  <select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option><option>Other</option></select>
+  <textarea id="meds" placeholder="Medication: what, where kept (bag/office), what teacher must do"></textarea>
+  <button class="red" onclick="saveMedical()">SAVE MEDICAL - TEACHER ONLY</button>
+  <div id="medWarn"></div>
+  <button class="orange" onclick="alert('Sick Today sent to teacher')">MY CHILD IS SICK TODAY / NOT COMING</button>
+  <button onclick="show('home')">BACK</button>
+</div>
+
+<div id="alerts" class="hidden card">
+  <h3>Alerts</h3>
+  <div class="warn"><b>School Alert:</b> No alerts today</div>
+  <button class="red" onclick="alert('Missing flow: Parent worried > Teacher confirms not in class > Principal confirms > All parents get photo + clothing + last location')">MISSING CHILD ALERT</button>
+  <button onclick="show('home')">BACK</button>
+</div>
+
+<div id="teacher" class="hidden card">
+  <h3>Teacher / Principal</h3>
+  <p>Gate Scan: Scan child QR card IN / OUT</p>
+  <button onclick="scan()">SCAN QR CARD</button>
+  <p id="scanResult"></p>
+  <h4>Send School Alert</h4>
+  <select><option>All Parents</option><option>One Class Only</option></select>
+  <textarea id="alertMsg" placeholder="Early closing / No water / Meeting..."></textarea>
+  <button class="orange" onclick="alert('Alert sent: '+document.getElementById('alertMsg').value)">SEND ALERT</button>
+  <h4>Orders Paid List</h4><div id="teacherOrders"></div>
+  <button onclick="show('home')">BACK</button>
+</div>
+
+<div id="chat" class="hidden card">
+  <h3>Chat Mahala</h3>
+  <p class="small">Paste Chat Mahala code from Tati here later. Parent - Teacher - Student chat.</p>
+  <div id="chatBox" style="height:180px;overflow:auto;border:1px solid #ddd;padding:10px;border-radius:10px"></div>
+  <input id="chatInput" placeholder="Type message...">
+  <button onclick="sendChat()">SEND</button>
+  <button onclick="show('home')">BACK</button>
+</div>
+</div>
+
+<script>
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+function show(id){['home','child','orders','pickup','emergency','alerts','teacher','chat'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');renderOrders()}
+function saveChild(){let d={name:cname.value,cls:cclass.value,school:school.value,parent:pname.value,phone:pphone.value};localStorage.setItem('child',JSON.stringify(d));childName.innerText=d.name||'Child';saved.innerText='Saved: '+d.name+' '+d.cls+' '+d.school;alert('Child saved')}
+function order(type){let o=type+': '+item.value+' '+size.value+' x'+qty.value+' - UNPAID';if(type=='Student Card')o='Student Card - UNPAID';orders.push(o);localStorage.setItem('orders',JSON.stringify(orders));renderOrders();alert('Order sent. Pay at school, teacher taps PAID')}
+function renderOrders(){orderList.innerHTML=orders.map((o,i)=>'<p>'+o+' <button onclick="paid('+i+')">PAID</button></p>').join('');teacherOrders.innerHTML=orderList.innerHTML}
+function paid(i){orders[i]=orders[i].replace('UNPAID','PAID - Ready soon');localStorage.setItem('orders',JSON.stringify(orders));renderOrders()}
+function saveMedical(){localStorage.setItem('medical',medical.value+' '+meds.value);medWarn.innerHTML=medical.value!='No medical condition'?'<div class="warn">🔴 '+medical.value+': '+meds.value+'</div>':'';alert('Medical saved, private to teacher/principal')}
+function scan(){let t=new Date().toLocaleTimeString();scanResult.innerText='Scanned IN at '+t;arrived.innerText=t}
+function sos(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>alert('SOS Location: '+p.coords.latitude+','+p.coords.longitude),()=>alert('SOS sent, location off')):alert('SOS sent')}
+function sendChat(){if(!chatInput.value)return;chatBox.innerHTML+='<p><b>Me:</b> '+chatInput.value+'</p>';chatInput.value=''}
+let savedChild=JSON.parse(localStorage.getItem('child')||'null');if(savedChild){childName.innerText=savedChild.name}
+renderOrders();
+</script>
+</body>
+</html>
