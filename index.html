@@ -2,20 +2,20 @@
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tati School Safe</title><meta name="theme-color" content="#102A43">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
 body{width:100%;min-height:100dvh;background:#fff;overflow-x:hidden;padding-top:72px}
 #header,#welcomeHeader{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px;border-bottom:3px solid #102A43;position:fixed;top:0;left:0;right:0;background:#fff;z-index:5000}
 #logo,.logo{width:52px;height:52px;border-radius:12px;background:#102A43;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;cursor:pointer}
-#childTop{text-align:center;line-height:1.3}
-#childTop b{font-size:15px}#childTop small{color:#16a34a;font-weight:800}
+#childTop{text-align:center;line-height:1.3}#childTop b{font-size:15px}#childTop small{color:#16a34a;font-weight:800}
 #headerRight{display:flex;justify-content:flex-end;gap:6px;align-items:center}
 #alertsBtn{padding:7px 9px;font-size:12px;background:#fff;color:#102A43;border:1.5px solid #e53935;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
 .menuBtn{width:42px;height:42px;border:none;background:#fff;font-size:26px;font-weight:900;color:#102A43;cursor:pointer}
 .menu{position:fixed;top:76px;right:8px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:6000;min-width:190px;overflow:hidden}
 .menu button{display:block;width:100%;padding:14px;border:none;background:#fff;text-align:left;font-size:15px;font-weight:700;cursor:pointer}
 #blueLine{height:4mm;background:#102A43}
-#modeSwitch{display:flex;background:#f0f2f5;padding:6px;margin:10px 8px;border-radius:14px;gap:10px;overflow-x:auto;scrollbar-width:none}
+.modeSwitch{display:flex;background:#f0f2f5;padding:6px;margin:10px 8px;border-radius:14px;gap:10px;overflow-x:auto;scrollbar-width:none}
 .modeBtn{padding:12px 14px;border-radius:10px;border:none;font-weight:800;font-size:14px;background:transparent;white-space:nowrap;cursor:pointer;color:#111;flex-shrink:0}
 .doubleBtn{display:flex;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;white-space:nowrap;flex-shrink:0}
 .doubleBtn a{padding:12px 16px;font-weight:800;font-size:14px;color:#111;cursor:pointer}
@@ -25,160 +25,184 @@ body{width:100%;min-height:100dvh;background:#fff;overflow-x:hidden;padding-top:
 #searchBtn{padding:10px 14px;border:none;border-radius:999px;background:#102A43;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
 .page{padding:12px;background:#f6f3ee;display:flex;flex-direction:column;gap:10px;min-height:70vh}
 .homeCard{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);width:100%}
-.homeCard h2{font-size:20px;margin-bottom:6px}
-.homeCard p{font-size:14px;color:#667781;line-height:1.4}
+.homeCard h2{font-size:20px;margin-bottom:6px}.homeCard p{font-size:14px;color:#667781;line-height:1.5;white-space:pre-line}
 .box{background:#f0f2f5;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
 .box b{color:#111;font-size:15px}.box p{margin-top:4px}
 .darkBox{background:#102A43;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
 .darkBox b{color:#fff;font-size:15px}.darkBox p{color:#dbeafe;margin-top:4px}
 input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1.5px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
 .btn{width:100%;padding:13px;border:none;border-radius:10px;background:#102A43;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
-.btnRed{background:#e53935}.btnGrey{background:#eee;color:#111}
-.bigBtn{padding:22px;font-size:19px;border-radius:14px}
-.hidden{display:none!important}
+.btnRed{background:#e53935}.btnGrey{background:#eee;color:#111}.btnGreen{background:#16a34a}
+.bigBtn{padding:22px;font-size:19px;border-radius:14px}.hidden{display:none!important}
 .toggle{width:56px;height:32px;border-radius:999px;background:#ccc;border:none;position:relative;cursor:pointer;flex-shrink:0}
 .toggle:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .toggle.on{background:#16a34a}.toggle.on:after{left:28px}
-.req{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.dot{color:#f59e0b;font-weight:900}
+.req{display:flex;justify-content:space-between;align-items:center;gap:10px}.dot{color:#f59e0b;font-weight:900}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:#f0f2f5;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:24px;display:block}.stat small{font-weight:800;color:#555}
+#reader{width:100%;margin-top:10px;border-radius:12px;overflow:hidden}
+.qrGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;text-align:center}.qrGrid img{width:100%;max-width:160px}
 </style></head><body>
 
-<div id="welcomeHeader">
-<div class="logo">T</div>
-<div style="text-align:center"><b>Tati School Safe</b><br><small style="color:#16a34a;font-weight:800">Welcome</small></div>
-<div id="headerRight"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div>
-</div>
+<div id="welcomeHeader"><div class="logo">T</div><div style="text-align:center"><b>Tati School Safe</b><br><small style="color:#16a34a;font-weight:800">Welcome</small></div><div id="headerRight"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></div>
+<div id="header" class="hidden"><div id="logo" onclick="show('home')">T</div><div id="childTop"><b id="childNameTop">My Child</b><br><small id="topStatus">● Not Arrived</small></div><div id="headerRight"><button id="alertsBtn" onclick="show('alerts')">🔔 School Alerts</button><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></div>
+<div id="menu" class="menu hidden"><button onclick="openOffice()">🏫 School Office</button><button onclick="alert('Forgot PIN request sent to us')">🔑 Forgot PIN</button><button onclick="alert('Help coming soon')">❓ Help</button><button onclick="goWelcome()">🚪 Logout / Welcome</button></div>
 
-<div id="header" class="hidden">
-<div id="logo" onclick="show('home')">T</div>
-<div id="childTop"><b id="childNameTop">My Child</b><br><small>● Arrived 07:42</small></div>
-<div id="headerRight"><button id="alertsBtn" onclick="show('alerts')">🔔 School Alerts</button><button class="menuBtn" onclick="toggleMenu()">⋮</button></div>
-</div>
-
-<div id="menu" class="menu hidden">
-<button onclick="openOffice()">🏫 School Office</button>
-<button onclick="alert('Forgot PIN request sent to us')">🔑 Forgot PIN</button>
-<button onclick="alert('Help coming soon')">❓ Help</button>
-<button onclick="goWelcome()">🚪 Logout / Welcome</button>
-</div>
-
-<div id="parentChrome" class="hidden">
-<div id="blueLine"></div>
-<div id="modeSwitch">
-<button class="modeBtn" onclick="show('chat')">💬 Chat Mahala</button>
+<div id="parentChrome" class="hidden"><div id="blueLine"></div>
+<div class="modeSwitch"><button class="modeBtn" onclick="show('chat')">💬 Chat Mahala</button>
 <div class="doubleBtn"><a onclick="show('child')">🟢 My Child</a><div class="divider"></div><a onclick="show('orders')">👕 Orders</a></div>
-<button class="modeBtn" onclick="show('pickup')">🛡️ Pick-Up</button>
-<button class="modeBtn" onclick="show('teacher')">👩‍🏫 Teacher</button>
-</div>
-<div id="searchWrap"><input id="search" placeholder="🔍 Search school..."><button id="searchBtn">Search →</button></div>
-</div>
+<button class="modeBtn" onclick="show('pickup')">🛡️ Pick-Up</button><button class="modeBtn" onclick="show('teacher')">👩‍🏫 Teacher</button></div>
+<div id="searchWrap"><input id="search" placeholder="🔍 Search school..."><button id="searchBtn">Search →</button></div></div>
 
-<div class="page" id="welcome"><div class="homeCard">
-<h2>Welcome</h2><p>Who are you?</p>
+<div class="page" id="welcome"><div class="homeCard"><h2>Welcome</h2><p>Who are you?</p>
 <button class="btn bigBtn" onclick="enterParent()">👨‍👩‍👧 I am Parent</button>
 <button class="btn bigBtn" onclick="enterStudent()">🎒 I am Student</button>
-<p style="margin-top:14px;text-align:center">School Office: tap ⋮ menu top right</p>
-</div></div>
+<p style="margin-top:14px;text-align:center">School Office: tap ⋮ menu top right</p></div></div>
 
-<div class="page hidden" id="student"><div class="homeCard">
-<h2>🎒 Student</h2><p id="studentName">My Timetable, I'm Safe, SOS</p>
+<div class="page hidden" id="student"><div class="homeCard"><h2>🎒 Student</h2><p id="scanStatus">Not scanned today</p>
+<button class="btn btnGreen bigBtn" onclick="openScanner()">📷 Scan Gate / Classroom</button>
 <div class="box"><b>📚 My Timetable</b><p>Today's lessons</p></div>
 <div class="box" onclick="alert('Im Safe sent to parent')"><b>✅ I'm Safe</b><p>Tell parent I arrived</p></div>
 <div class="box" onclick="show('chat')"><b>💬 Chat Mahala</b><p>Parent • Teacher • Student</p></div>
 <button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button>
-<button class="btn btnGrey" onclick="goWelcome()">Back</button>
-</div></div>
+<button class="btn btnGrey" onclick="goWelcome()">Back</button></div></div>
+
+<div class="page hidden" id="scanner"><div class="homeCard"><h2>📷 Scan QR</h2><p>Point camera at Gate or Classroom QR</p><div id="reader"></div><p id="scanMsg" style="margin-top:10px;font-weight:800"></p><button class="btn btnGrey" onclick="closeScanner()">Cancel</button></div></div>
 
 <div class="page hidden" id="officeLogin"><div class="homeCard">
-<h2>🏫 School Office</h2><p>Office phone + PIN only</p>
-<input id="officePhone" placeholder="Office phone number">
-<input id="officePin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN">
-<button class="btn" onclick="enterOffice()">Open School Office</button>
-<button class="btn btnGrey" onclick="goWelcome()">Back</button>
-</div></div>
+<input id="officePhone" inputmode="tel" placeholder="School phone number">
+<input id="officePin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN">
+<button class="btn" onclick="enterOffice()">Enter</button><button class="btn btnGrey" onclick="goWelcome()">Back</button></div></div>
 
-<div class="page hidden" id="office"><div class="homeCard">
-<h2>🏫 School Office</h2><p><span class="dot">●</span> New Requests waiting activation</p>
-<div id="requestList"></div>
-<button class="btn btnGrey" onclick="goWelcome()">Back</button>
-</div></div>
+<div class="page hidden" id="office"><div class="homeCard"><h2>🏫 School Dashboard</h2>
+<div class="stats"><div class="stat"><b id="stClass">0</b><small>🟢 In Class</small></div><div class="stat"><b id="stGate">0</b><small>⚠️ Gate Only</small></div><div class="stat"><b id="stLeft">0</b><small>🚪 Left</small></div></div>
+<div class="modeSwitch" style="margin:12px 0">
+<button class="modeBtn" onclick="officeTab('pending')">● Pending</button>
+<button class="modeBtn" onclick="officeTab('classes')">🎓 Classes</button>
+<button class="modeBtn" onclick="officeTab('scans')">📷 Scans</button>
+<button class="modeBtn" onclick="officeTab('qr')">🖨️ QR</button></div>
+<input id="officeSearch" placeholder="🔍 Search student name..." oninput="renderOffice()">
+<div id="tabPending"></div><div id="tabClasses" class="hidden"></div>
+<div id="tabScans" class="hidden"><div id="scanList"></div></div>
+<div id="tabQr" class="hidden"><div class="qrGrid">
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:GATE_IN"><p><b>GATE IN</b></p></div>
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:CLASS_IN"><p><b>CLASS IN</b></p></div>
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:CLASS_OUT"><p><b>CLASS OUT</b></p></div>
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:GATE_OUT"><p><b>GATE OUT</b></p></div>
+</div></div><button class="btn btnGrey" onclick="goWelcome()">Back</button></div></div>
+
+<div class="page hidden" id="profile"><div class="homeCard"><h2 id="prName">Student</h2><p id="prClass"></p>
+<div class="box"><b>👨‍👩‍👧 Parent</b><p id="prParent"></p></div>
+<div class="darkBox"><b>🚑 Emergency / First Aid</b><p id="prMedical"></p></div>
+<div class="box"><b>🛡️ Pick-Up</b><p id="prPickup"></p></div>
+<div class="box"><b>📷 Today</b><p id="prScan"></p></div>
+<div class="box req"><div><b>Activated / Paid</b></div><button id="prToggle" class="toggle" onclick="activateProfile()"></button></div>
+<button class="btn btnGrey" onclick="show('office')">Back to Dashboard</button></div></div>
 
 <div class="page hidden" id="home"><div class="homeCard">
 <button class="btn" onclick="show('register')" style="margin-top:0">➕ Register My Child</button>
 <div class="box" onclick="show('child')"><b>🟢 My Child</b><p>Arrived, left, Sick Today, I'm Safe, SOS.</p></div>
 <div class="box" onclick="show('orders')"><b>👕 Orders</b><p>Uniform + Student Card. Pay at school.</p></div>
-<div class="box" onclick="show('pickup')"><b>🛡️ Safe Pick-Up</b><p>Who can fetch my child. Friend's home approval.</p></div>
-<div class="darkBox" onclick="show('emergency')"><b>🚑 Emergency + Medical</b><p>Asthma, allergy, medication. Teacher only, private.</p></div>
-<div class="box" onclick="show('chat')"><b>💬 Chat Mahala - FREE</b><p>Parent • Teacher • Student chat.</p></div>
-</div></div>
+<div class="box" onclick="show('pickup')"><b>🛡️ Safe Pick-Up</b><p>Who can fetch my child.</p></div>
+<div class="darkBox" onclick="show('emergency')"><b>🚑 Emergency + Medical</b><p>Teacher only, private.</p></div>
+<div class="box" onclick="show('chat')"><b>💬 Chat Mahala - FREE</b><p>Parent • Teacher • Student chat.</p></div></div></div>
 
 <div class="page hidden" id="register"><div class="homeCard"><h2>Register My Child</h2>
-<input id="cname" placeholder="Child full name"><input id="cclass" placeholder="Class e.g. Grade 5B">
+<input id="cname" placeholder="Child full name"><input id="cclass" placeholder="Class e.g. Grade 1A">
 <input id="school" placeholder="School name"><input id="pname" placeholder="Parent name">
 <input id="pphone" placeholder="Parent phone - live number">
-<button class="btn" onclick="saveChild()">Save My Child</button>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<button class="btn" onclick="saveChild()">Save My Child</button><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <div class="page hidden" id="child"><div class="homeCard"><h2>🟢 My Child</h2>
-<p><b id="childName">My Child</b><br>Arrived: 07:42 &nbsp; Left: --<br>Attendance: Present</p>
+<p><b id="childName">My Child</b><br><span id="childScan">Gate: -- Class: --</span><br>Attendance: <span id="att">--</span></p>
 <button class="btn" onclick="alert('Sick Today sent to teacher')">🤒 My Child Is Sick Today / Not Coming</button>
 <label style="display:block;margin-top:12px">Expected home time</label><input type="time" value="15:00">
 <button class="btn" onclick="alert('Im Safe sent to parent')">I'm Safe</button>
-<button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <div class="page hidden" id="orders"><div class="homeCard"><h2>👕 Orders</h2>
 <select id="item"><option>Shirt</option><option>Trouser</option><option>Dress</option><option>Jersey</option></select>
 <select id="size"><option>Size 5-6</option><option>Size 7-8</option><option>Size 9-10</option><option>Small</option><option>Medium</option></select>
-<input id="qty" type="number" value="1" min="1"><button class="btn" onclick="order('Uniform')">Order Uniform</button>
+<input id="qty" type="number" value="1" min="1"><button class="btn" onclick="order()">Order Uniform</button>
 <div id="orderList"></div><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <div class="page hidden" id="pickup"><div class="homeCard"><h2>🛡️ Safe Pick-Up</h2>
-<input placeholder="Who can fetch my child?"><input placeholder="Relationship e.g. Aunt">
-<button class="btn" onclick="alert('Approved person saved')">Add Approved Person</button>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<input id="pickName" placeholder="Who can fetch my child?"><input id="pickRel" placeholder="Relationship e.g. Aunt">
+<button class="btn" onclick="savePickup()">Add Approved Person</button><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <div class="page hidden" id="emergency"><div class="homeCard"><h2>🚑 Emergency + Medical</h2>
-<input placeholder="Emergency contact - live number">
-<select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option></select>
-<textarea id="meds" placeholder="Medication: what, where kept, what teacher must do"></textarea>
-<button class="btn btnRed" onclick="alert('Saved, private to teacher')">Save Medical - Teacher Only</button>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<input id="emergPhone" placeholder="Emergency contact - live number">
+<select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option><option>Other chronic disease</option></select>
+<textarea id="meds" placeholder="Medication, where kept, first aid: what teacher must do"></textarea>
+<button class="btn btnRed" onclick="saveMedical()">Save Medical - Teacher Only</button><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
-<div class="page hidden" id="alerts"><div class="homeCard"><h2>🔔 School Alerts</h2>
-<div class="box"><b>School Alert</b><p>No alerts today</p></div>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<div class="page hidden" id="alerts"><div class="homeCard"><h2>🔔 School Alerts</h2><div class="box"><b>School Alert</b><p>No alerts today</p></div><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <div class="page hidden" id="teacher"><div class="homeCard"><h2>👩‍🏫 Teacher</h2>
-<button class="btn" onclick="alert('Scanned IN')">📷 Scan QR Card IN / OUT</button>
+<button class="btn" onclick="openScanner()">📷 Scan QR IN / OUT</button>
 <textarea placeholder="Early closing / No water / Meeting..."></textarea>
-<button class="btn" onclick="alert('Alert sent')">Send Alert</button>
-<div id="teacherOrders"></div>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<button class="btn" onclick="alert('Alert sent')">Send Alert</button><div id="teacherOrders"></div><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <div class="page hidden" id="chat"><div class="homeCard"><h2>💬 Chat Mahala</h2>
 <div id="chatBox" style="height:200px;overflow:auto;background:#f0f2f5;padding:12px;border-radius:12px;margin-top:10px"></div>
-<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button>
-<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
 
 <script>
+const API=''; // PASTE CLOUDFLARE WORKER URL HERE, e.g. https://tati-api.xxx.workers.dev
 let orders=JSON.parse(localStorage.getItem('orders')||'[]');
-const pages=['welcome','student','officeLogin','office','home','register','child','orders','pickup','emergency','alerts','teacher','chat'];
-function show(id){pages.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');menu.classList.add('hidden');window.scrollTo(0,0);renderOrders();renderRequests()}
+let scans=JSON.parse(localStorage.getItem('scans')||'[]');
+let students=JSON.parse(localStorage.getItem('students')||'[]');
+let myId=+localStorage.getItem('myId')||null,qr=null,currentClass='',profileId=null;
+const pages=['welcome','student','scanner','officeLogin','office','profile','home','register','child','orders','pickup','emergency','alerts','teacher','chat'];
+function show(id){pages.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');menu.classList.add('hidden');window.scrollTo(0,0);renderOrders();renderOffice();renderScans()}
 function toggleMenu(){menu.classList.toggle('hidden')}
-function setChrome(parent){header.classList.toggle('hidden',!parent);parentChrome.classList.toggle('hidden',!parent);welcomeHeader.classList.toggle('hidden',parent)}
+function setChrome(p){header.classList.toggle('hidden',!p);parentChrome.classList.toggle('hidden',!p);welcomeHeader.classList.toggle('hidden',p)}
 function goWelcome(){setChrome(false);show('welcome')}
 function enterParent(){setChrome(true);show('home')}
 function enterStudent(){setChrome(false);show('student')}
 function openOffice(){setChrome(false);show('officeLogin')}
-function enterOffice(){if(officePin.value.length!=4)return alert('Enter 4-digit PIN');show('office')}
-function saveChild(){localStorage.setItem('child',JSON.stringify({n:cname.value,c:cclass.value,s:school.value,active:false}));childName.innerText=cname.value;childNameTop.innerText=cname.value;alert('Child saved. Waiting School Office activation');show('home')}
-function renderRequests(){let s=JSON.parse(localStorage.getItem('child')||'null');requestList.innerHTML=s?`<div class="box req"><div><b>${s.n}</b><p>${s.c} ${s.active?'• Activated ✅':'• <span class=dot>● Waiting</span>'}</p></div><button class="toggle ${s.active?'on':''}" onclick="activate(this)"></button></div>`:'<div class="box"><b>No new requests</b><p>Parent must register first</p></div>'}
-function activate(btn){let s=JSON.parse(localStorage.getItem('child'));if(!s.active&&!confirm('Paid? Activate '+s.n+'?'))return;s.active=!s.active;localStorage.setItem('child',JSON.stringify(s));renderRequests();if(s.active)alert('Activated. Parent app unlocked')}
-function order(t){orders.push(`Uniform: ${item.value} ${size.value} x${qty.value} - UNPAID`);localStorage.setItem('orders',JSON.stringify(orders));renderOrders()}
+async function enterOffice(){if(!officePhone.value||officePin.value.length!=4)return alert('Enter phone + 4-digit PIN');await loadStudents();show('office')}
+async function loadStudents(){if(!API)return;try{students=await(await fetch(API+'/students')).json();localStorage.setItem('students',JSON.stringify(students))}catch(e){}}
+function saveLocal(){localStorage.setItem('students',JSON.stringify(students))}
+async function saveChild(){if(!cname.value||!cclass.value)return alert('Enter child name + class');
+ let st={id:Date.now(),n:cname.value,c:cclass.value,s:school.value,pname:pname.value,pphone:pphone.value,active:0,emergency:'',medical:'',meds:'',pickup:''};
+ students.push(st);myId=st.id;localStorage.setItem('myId',myId);saveLocal();
+ if(API)try{await fetch(API+'/students',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(st)})}catch(e){}
+ childName.innerText=st.n;childNameTop.innerText=st.n;alert('Registered. Waiting School Office activation');show('home')}
+function myStudent(){return students.find(s=>s.id==myId)}
+async function updateStudent(s){saveLocal();if(API)try{await fetch(API+'/students/'+s.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)})}catch(e){}}
+function saveMedical(){let s=myStudent();if(!s)return alert('Register child first');s.emergency=emergPhone.value;s.medical=medical.value;s.meds=meds.value;updateStudent(s);alert('Saved, private to teacher/office');show('home')}
+function savePickup(){let s=myStudent();if(!s)return alert('Register child first');s.pickup=pickName.value+' ('+pickRel.value+')';updateStudent(s);alert('Approved person saved');show('home')}
+function officeTab(t){['Pending','Classes','Scans','Qr'].forEach(x=>document.getElementById('tab'+x).classList.add('hidden'));document.getElementById('tab'+t[0].toUpperCase()+t.slice(1)).classList.remove('hidden');renderOffice()}
+function studentRow(s){return `<div class="box req" onclick="openProfile(${s.id})"><div><b>${s.n}</b><p>${s.c} • ${s.pphone||''} ${s.active?'• ✅ Activated':'• <span class=dot>● Pending</span>'}</p></div><button class="toggle ${s.active?'on':''}" onclick="event.stopPropagation();activate(${s.id})"></button></div>`}
+function renderOffice(){if(!document.getElementById('tabPending'))return;let q=(officeSearch.value||'').toLowerCase();let list=students.filter(s=>s.n.toLowerCase().includes(q));
+ tabPending.innerHTML=list.filter(s=>!s.active).map(studentRow).join('')||'<div class="box"><b>No pending students</b></div>';
+ let classes=[...new Set(students.filter(s=>s.active).map(s=>s.c))].sort();
+ tabClasses.innerHTML=(classes.map(c=>`<div class="box" onclick="currentClass='${c}';renderOffice()"><b>🎓 ${c}</b><p>${students.filter(s=>s.active&&s.c==c).length} students</p></div>`).join('')||'<div class="box"><b>No activated students yet</b></div>')
+ +(currentClass?`<h3 style="margin-top:14px">${currentClass}</h3>`+list.filter(s=>s.active&&s.c==currentClass).map(studentRow).join(''):'')}
+async function activate(id){let s=students.find(x=>x.id==id);if(!s.active&&!confirm('Paid? Activate '+s.n+'?'))return;s.active=s.active?0:1;await updateStudent(s);renderOffice()}
+function openProfile(id){profileId=id;let s=students.find(x=>x.id==id);prName.innerText=s.n;prClass.innerText=s.c+' • '+(s.s||'');prParent.innerText=(s.pname||'')+'\n'+(s.pphone||'');prMedical.innerText='Emergency: '+(s.emergency||'-')+'\nCondition: '+(s.medical||'None')+'\nMedication / First Aid: '+(s.meds||'-');prPickup.innerText=s.pickup||'-';prScan.innerText=childScan.innerText;prToggle.className='toggle '+(s.active?'on':'');show('profile')}
+async function activateProfile(){await activate(profileId);openProfile(profileId)}
+function order(){orders.push(`Uniform: ${item.value} ${size.value} x${qty.value} - UNPAID`);localStorage.setItem('orders',JSON.stringify(orders));renderOrders()}
 function renderOrders(){let h=orders.map((o,i)=>`<p style="margin-top:8px">${o} <button onclick="paid(${i})">PAID</button></p>`).join('');orderList.innerHTML=h;teacherOrders.innerHTML=h}
 function paid(i){orders[i]=orders[i].replace('UNPAID','PAID ✅');localStorage.setItem('orders',JSON.stringify(orders));renderOrders()}
 function sos(){navigator.geolocation.getCurrentPosition(p=>alert('SOS: '+p.coords.latitude+','+p.coords.longitude),()=>alert('SOS sent'))}
 function sendChat(){if(chatInput.value){chatBox.innerHTML+=`<p><b>Me:</b> ${chatInput.value}</p>`;chatInput.value=''}}
-let s=JSON.parse(localStorage.getItem('child')||'null');if(s){childName.innerText=s.n;childNameTop.innerText=s.n}
+async function openScanner(){show('scanner');scanMsg.innerText='Starting camera...';try{qr=new Html5Qrcode('reader');await qr.start({facingMode:'environment'},{fps:10,qrbox:240},onScan,()=>{});scanMsg.innerText='Camera ON - scan QR'}catch(e){scanMsg.innerText='Camera blocked. Allow camera permission.'}}
+async function closeScanner(){try{if(qr)await qr.stop()}catch(e){}qr=null;show('student')}
+async function onScan(text){let code=text.trim().toUpperCase().replace('TATI:','');if(!['GATE_IN','CLASS_IN','CLASS_OUT','GATE_OUT'].includes(code)){scanMsg.innerText='Wrong QR: '+text;return}
+ try{if(qr)await qr.stop()}catch(e){}qr=null;let time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+ let sc={studentId:myId,code,time,date:new Date().toDateString()};scans.push(sc);localStorage.setItem('scans',JSON.stringify(scans));
+ if(API)try{await fetch(API+'/scans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sc)})}catch(e){}
+ alert('✅ '+code.replace('_',' ')+' '+time);show('student')}
+function renderScans(){let t=scans.filter(s=>s.date==new Date().toDateString()),last=t[t.length-1];
+ let gate=t.find(s=>s.code=='GATE_IN'),cls=t.find(s=>s.code=='CLASS_IN'),out=t.find(s=>s.code=='GATE_OUT');
+ scanStatus.innerText=last?('Last scan: '+last.code.replace('_',' ')+' '+last.time):'Not scanned today';
+ childScan.innerText=`Gate: ${gate?gate.time:'--'}  Class: ${cls?cls.time:'--'}  Left: ${out?out.time:'--'}`;
+ att.innerText=cls?'Present ✅ In Class':gate?'⚠️ At Gate, Not In Class':'--';
+ topStatus.innerText=cls?'● In Class '+cls.time:gate?'⚠️ Gate Only '+gate.time:'● Not Arrived';
+ stClass.innerText=cls&&!out?1:0;stGate.innerText=gate&&!cls?1:0;stLeft.innerText=out?1:0;
+ scanList.innerHTML=t.length?t.slice().reverse().map(s=>`<div class="box"><b>${s.code.replace('_',' ')}</b><p>${s.time}</p></div>`).join(''):'<div class="box"><b>No scans today</b></div>'}
+let me=myStudent();if(me){childName.innerText=me.n;childNameTop.innerText=me.n}
+loadStudents().then(()=>{renderOffice();renderScans()});
 </script></body></html>
