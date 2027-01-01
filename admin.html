@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner Admin</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b>Owner Admin</b></div><div></div></header>
+<div class="page" id="loginPage"><div class="card">
+<input id="pin" type="password" inputmode="numeric" placeholder="Owner PIN">
+<button class="btn" onclick="login()">Enter</button><a class="btn btnGrey" href="index.html">Back</a></div></div>
+<div class="page hidden" id="listPage"><div class="card"><h2>🏫 Schools</h2><div id="list"></div></div></div>
+<script src="app.js"></script><script>
+async function login(){if(pin.value!=ADMIN_PIN)return alert('Wrong owner PIN');await loadAll();loginPage.classList.add('hidden');listPage.classList.remove('hidden');render()}
+function render(){list.innerHTML=schools.length?schools.map(sc=>`<div class="box req"><div><b>${sc.name}</b><p>${sc.phone} • ${sc.principal||''} ${sc.active?'• ✅ Approved':'• <span class=dot>● Pending</span>'}</p></div><button class="toggle ${sc.active?'on':''}" onclick="approve('${sc.phone}')"></button></div>`).join(''):'<div class="box"><b>No schools registered</b></div>'}
+async function approve(phone){let sc=schools.find(s=>s.phone==phone);sc.active=sc.active?0:1;save('schools',schools);await api('/schools/'+phone,'PATCH',sc);render()}
+</script></body></html>
