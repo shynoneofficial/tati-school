@@ -1,8 +1,28 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tati School Safe</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b>Tati School Safe</b><br><small style="color:#16a34a;font-weight:800">Welcome</small></div><div style="text-align:right"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></header>
-<div id="menu" class="menu hidden"><a href="office.html">🏫 School Office</a><a href="admin.html">👑 Owner Admin</a><button onclick="alert('Help coming soon')">❓ Help</button></div>
-<div class="page"><div class="card"><h2>Welcome</h2><p>Who are you?</p>
+<!DOCTYPE html><html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tati School Safe</title><link rel="stylesheet" href="style.css">
+<style>
+.menuBtn{width:42px;height:42px;border:none;background:#fff;font-size:26px;font-weight:900;color:#102A43;cursor:pointer}
+</style></head><body>
+
+<div id="header">
+<a id="logo" href="index.html">T</a>
+<div id="childTop"><b>Tati School Safe</b><br><small>Welcome</small></div>
+<div id="headerRight"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div>
+</div>
+
+<div id="menu" class="menu hidden">
+<a href="office.html">🏫 School Office</a>
+<a href="admin.html">👑 Owner Admin</a>
+<button onclick="alert('Help coming soon')">❓ Help</button>
+</div>
+
+<div class="page"><div class="homeCard">
+<h2>Welcome</h2><p>Who are you?</p>
 <a class="btn bigBtn" href="parent.html">👨‍👩‍👧 I am Parent</a>
 <a class="btn bigBtn" href="student.html">🎒 I am Student</a>
-<p style="margin-top:14px;text-align:center">School Office: tap ⋮ menu top right</p></div></div>
-<script src="app.js"></script></body></html>
+<p style="margin-top:14px;text-align:center">School Office: tap ⋮ menu top right</p>
+</div></div>
+
+<script src="app.js"></script>
+</body></html>
