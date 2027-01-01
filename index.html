@@ -3,17 +3,17 @@
 <title>Tati School Safe</title><link rel="stylesheet" href="style.css">
 <style>
 .menuBtn{width:42px;height:42px;border:none;background:#fff;font-size:26px;font-weight:900;color:#102A43;cursor:pointer}
+#logo{touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .15s}
 </style></head><body>
 
 <div id="header">
-<a id="logo" href="index.html">T</a>
+<div id="logo">T</div>
 <div id="childTop"><b>Tati School Safe</b><br><small>Welcome</small></div>
 <div id="headerRight"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div>
 </div>
 
 <div id="menu" class="menu hidden">
 <a href="office.html">🏫 School Office</a>
-<a href="admin.html">👑 Owner Admin</a>
 <button onclick="alert('Help coming soon')">❓ Help</button>
 </div>
 
@@ -25,4 +25,24 @@
 </div></div>
 
 <script src="app.js"></script>
+<script>
+let drags=0,startX=null,timer;
+const logo=document.getElementById('logo');
+logo.addEventListener('pointerdown',e=>{startX=e.clientX;logo.setPointerCapture(e.pointerId)});
+logo.addEventListener('pointermove',e=>{
+ if(startX===null)return;
+ let dx=e.clientX-startX;
+ if(dx>0)logo.style.transform='translateX('+Math.min(dx,70)+'px)';
+});
+logo.addEventListener('pointerup',e=>{
+ if(startX===null)return;
+ let dx=e.clientX-startX;
+ logo.style.transform='';startX=null;
+ if(dx>50){
+  drags++;clearTimeout(timer);timer=setTimeout(()=>drags=0,4000);
+  if(drags>=3){drags=0;location.href='admin.html'}
+ }
+});
+logo.addEventListener('pointercancel',()=>{logo.style.transform='';startX=null});
+</script>
 </body></html>
