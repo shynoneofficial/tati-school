@@ -1,58 +1,83 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parent</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b id="childTop">My Child</b><br><small id="topStatus" style="color:#16a34a;font-weight:800">● Not Arrived</small></div><div style="text-align:right"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></header>
-<div id="menu" class="menu hidden"><a href="office.html">🏫 School Office</a><a href="index.html">🚪 Logout / Welcome</a></div>
-<div class="page"><div class="card">
-<button class="btn" onclick="showSec('register')">➕ Register My Child</button>
-<div class="box" onclick="showSec('child')"><b>🟢 My Child</b><p id="childInfo">Arrived, left, attendance</p></div>
-<div class="box" onclick="showSec('orders')"><b>👕 Orders</b><p>Uniform + Student Card</p></div>
-<div class="box" onclick="showSec('pickup')"><b>🛡️ Safe Pick-Up</b><p>Who can fetch my child</p></div>
-<div class="darkBox" onclick="showSec('emergency')"><b>🚑 Emergency + Medical</b><p>Teacher / office only</p></div>
-<div class="box" onclick="showSec('chat')"><b>💬 Chat Mahala - FREE</b><p>Parent • Teacher • Student</p></div>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Tati School Safe</title><link rel="stylesheet" href="style.css"></head><body>
+<div id="header"><a id="logo" href="index.html">T</a>
+<div id="childTop"><b id="childNameTop">My Child</b><br><small id="topStatus">● Not Arrived</small></div>
+<div id="headerRight"><button id="alertsBtn" onclick="show('alerts')"><span class="ic">🔔</span> School Alerts</button></div></div>
+<div id="blueLine"></div>
+<div id="modeSwitch"><button class="modeBtn" onclick="show('chat')">💬 Chat Mahala</button>
+<div class="doubleBtn"><a onclick="show('child')">🟢 My Child</a><div class="divider"></div><a onclick="show('orders')">👕 Orders</a></div>
+<button class="modeBtn" onclick="show('pickup')">🛡️ Pick-Up</button>
+<button class="modeBtn" onclick="show('teacher')">👩‍🏫 Teacher</button></div>
+<div id="searchWrap"><input id="search" placeholder="🔍 Search school..."><button id="searchBtn">Search →</button></div>
 
-<div id="sec-register" class="hidden"><h2 style="margin-top:16px">Register My Child</h2>
-<input id="cname" placeholder="Child full name"><input id="cclass" placeholder="Class e.g. Grade 1A">
-<select id="schoolSel"></select>
-<input id="pname" placeholder="Parent name"><input id="pphone" placeholder="Parent phone">
-<button class="btn" onclick="saveChild()">Save My Child</button></div>
-
-<div id="sec-child" class="hidden"><h2 style="margin-top:16px">🟢 My Child</h2><p id="scanInfo"></p>
-<button class="btn" onclick="alert('Sick Today sent')">🤒 Sick Today / Not Coming</button>
-<button class="btn btnRed" onclick="sos()">🆘 SOS</button></div>
-
-<div id="sec-orders" class="hidden"><h2 style="margin-top:16px">👕 Orders</h2>
-<select id="item"><option>Shirt</option><option>Trouser</option><option>Dress</option><option>Jersey</option></select>
-<select id="size"><option>Size 5-6</option><option>Size 7-8</option><option>Small</option><option>Medium</option></select>
-<input id="qty" type="number" value="1"><button class="btn" onclick="order()">Order</button><div id="orderList"></div></div>
-
-<div id="sec-pickup" class="hidden"><h2 style="margin-top:16px">🛡️ Safe Pick-Up</h2>
-<input id="pickName" placeholder="Who can fetch?"><input id="pickRel" placeholder="Relationship">
-<button class="btn" onclick="savePickup()">Save</button></div>
-
-<div id="sec-emergency" class="hidden"><h2 style="margin-top:16px">🚑 Emergency + Medical</h2>
-<input id="emergPhone" placeholder="Emergency contact">
-<select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option><option>Other chronic disease</option></select>
-<textarea id="meds" placeholder="Medication, where kept, first aid instructions"></textarea>
-<button class="btn btnRed" onclick="saveMedical()">Save Medical</button></div>
-
-<div id="sec-chat" class="hidden"><h2 style="margin-top:16px">💬 Chat Mahala</h2>
-<div id="chatBox" style="height:180px;overflow:auto;background:#f0f2f5;padding:12px;border-radius:12px"></div>
-<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button></div>
+<div class="page" id="home"><div class="homeCard">
+<button class="btn" onclick="show('register')" style="margin-top:0">➕ Register My Child</button>
+<div class="box" onclick="show('child')"><b>🟢 My Child</b><p>Arrived, left, Sick Today, I'm Safe, SOS.</p></div>
+<div class="box" onclick="show('orders')"><b>👕 Orders</b><p>Uniform + Student Card. Pay at school.</p></div>
+<div class="box" onclick="show('pickup')"><b>🛡️ Safe Pick-Up</b><p>Who can fetch my child. Friend's home approval.</p></div>
+<div class="darkBox" onclick="show('emergency')"><b>🚑 Emergency + Medical</b><p>Asthma, allergy, medication. Teacher only, private.</p></div>
+<div class="box" onclick="show('chat')"><b>💬 Chat Mahala - FREE</b><p>Parent • Teacher • Student chat.</p></div>
 </div></div>
+
+<div class="page hidden" id="register"><div class="homeCard"><h2>Register My Child</h2>
+<input id="cname" placeholder="Child full name"><input id="cclass" placeholder="Class e.g. Grade 1A">
+<select id="schoolSel"></select><input id="pname" placeholder="Parent name"><input id="pphone" placeholder="Parent phone - live number">
+<button class="btn" onclick="saveChild()">Save My Child</button><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="child"><div class="homeCard"><h2>🟢 My Child</h2>
+<p><b id="childName">My Child</b><br><span id="scanInfo">Gate: -- Class: -- Left: --</span></p>
+<button class="btn" onclick="alert('Sick Today sent to teacher')">🤒 My Child Is Sick Today / Not Coming</button>
+<label style="display:block;margin-top:12px">Expected home time</label><input type="time" value="15:00">
+<button class="btn" onclick="alert('Im Safe sent to parent')">I'm Safe</button>
+<button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="orders"><div class="homeCard"><h2>👕 Orders</h2>
+<select id="item"><option>Shirt</option><option>Trouser</option><option>Dress</option><option>Jersey</option><option>Skirt</option><option>Tracksuit</option></select>
+<select id="size"><option>Size 5-6</option><option>Size 7-8</option><option>Size 9-10</option><option>Size 11-12</option><option>Small</option><option>Medium</option><option>Large</option></select>
+<input id="qty" type="number" value="1" min="1"><button class="btn" onclick="order()">Order Uniform</button>
+<div id="orderList"></div><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="pickup"><div class="homeCard"><h2>🛡️ Safe Pick-Up</h2>
+<input id="pickName" placeholder="Who can fetch my child?"><input id="pickRel" placeholder="Relationship e.g. Aunt">
+<button class="btn" onclick="savePickup()">Add Approved Person</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="emergency"><div class="homeCard"><h2>🚑 Emergency + Medical</h2>
+<input id="emergPhone" placeholder="Emergency contact - live number">
+<select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option><option>Other</option></select>
+<textarea id="meds" placeholder="Medication: what, where kept, what teacher must do"></textarea>
+<button class="btn btnRed" onclick="saveMedical()">Save Medical - Teacher Only</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="alerts"><div class="homeCard"><h2>🔔 School Alerts</h2><div id="alertList"></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="teacher"><div class="homeCard"><h2>👩‍🏫 Teacher</h2>
+<div class="box"><b>Teacher chat</b><p>Use Chat Mahala</p></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="chat"><div class="homeCard"><h2>💬 Chat Mahala</h2><p>FREE • Parent • Teacher • Student</p>
+<div id="chatBox" style="height:200px;overflow:auto;background:#f0f2f5;padding:12px;border-radius:12px;margin-top:10px"></div>
+<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
 <script src="app.js"></script><script>
-function showSec(id){['register','child','orders','pickup','emergency','chat'].forEach(x=>$('sec-'+x).classList.add('hidden'));$('sec-'+id).classList.remove('hidden');render()}
-async function saveChild(){let sc=schools.find(s=>s.phone==schoolSel.value);if(!sc)return alert('No approved school yet. School must register + owner approve first.');
+const pages=['home','register','child','orders','pickup','emergency','alerts','teacher','chat'];
+function show(id){pages.forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo(0,0);render()}
+async function saveChild(){let sc=schools.find(s=>s.phone==schoolSel.value);if(!sc)return alert('No approved school yet');
  let st={id:Date.now(),n:cname.value,c:cclass.value,s:sc.name,schoolPhone:sc.phone,pname:pname.value,pphone:pphone.value,active:0,emergency:'',medical:'',meds:'',pickup:''};
- students.push(st);localStorage.setItem('myId',st.id);save('students',students);await api('/students','POST',st);alert('Registered. Waiting school activation');render()}
+ students.push(st);localStorage.setItem('myId',st.id);save('students',students);await api('/students','POST',st);alert('Registered. Waiting school activation');show('home')}
 async function update(s){save('students',students);await api('/students/'+s.id,'PATCH',s)}
-function saveMedical(){let s=myStudent();if(!s)return alert('Register child first');s.emergency=emergPhone.value;s.medical=medical.value;s.meds=meds.value;update(s);alert('Saved')}
+function saveMedical(){let s=myStudent();if(!s)return alert('Register child first');s.emergency=emergPhone.value;s.medical=medical.value;s.meds=meds.value;update(s);alert('Saved, private')}
 function savePickup(){let s=myStudent();if(!s)return alert('Register child first');s.pickup=pickName.value+' ('+pickRel.value+')';update(s);alert('Saved')}
-function order(){orders.push(item.value+' '+size.value+' x'+qty.value+' - UNPAID');save('orders',orders);render()}
+function order(){orders.push(`Uniform: ${item.value} ${size.value} x${qty.value} - UNPAID`);save('orders',orders);render()}
 function sendChat(){if(chatInput.value){chatBox.innerHTML+='<p><b>Me:</b> '+chatInput.value+'</p>';chatInput.value=''}}
-function render(){let s=myStudent();if(s)childTop.innerText=s.n;
+function render(){let s=myStudent();if(s){childName.innerText=s.n;childNameTop.innerText=s.n}
  schoolSel.innerHTML=schools.filter(x=>x.active).map(x=>`<option value="${x.phone}">${x.name}</option>`).join('')||'<option value="">No approved school yet</option>';
  let t=todayScans(),g=t.find(x=>x.code=='GATE_IN'),c=t.find(x=>x.code=='CLASS_IN'),o=t.find(x=>x.code=='GATE_OUT');
  scanInfo.innerText=`Gate: ${g?g.time:'--'} Class: ${c?c.time:'--'} Left: ${o?o.time:'--'}`;
  topStatus.innerText=c?'● In Class '+c.time:g?'⚠️ Gate Only '+g.time:'● Not Arrived';
- orderList.innerHTML=orders.map(x=>'<p>'+x+'</p>').join('')}
+ orderList.innerHTML=orders.map(x=>'<p style="margin-top:8px">'+x+'</p>').join('');
+ let a=load('alerts',[]);alertList.innerHTML=a.length?a.map(x=>`<div class="box"><b>🏫 ${x.school||'School'}</b><p>${x.text}</p><p>${x.time||''}</p></div>`).join(''):'<div class="box"><b>School Alert</b><p>No alerts today</p></div>'}
 loadAll().then(render);
 </script></body></html>
