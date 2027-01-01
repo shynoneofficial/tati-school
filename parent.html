@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parent</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b id="childTop">My Child</b><br><small id="topStatus" style="color:#16a34a;font-weight:800">● Not Arrived</small></div><div style="text-align:right"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></header>
+<div id="menu" class="menu hidden"><a href="office.html">🏫 School Office</a><a href="index.html">🚪 Logout / Welcome</a></div>
+<div class="page"><div class="card">
+<button class="btn" onclick="showSec('register')">➕ Register My Child</button>
+<div class="box" onclick="showSec('child')"><b>🟢 My Child</b><p id="childInfo">Arrived, left, attendance</p></div>
+<div class="box" onclick="showSec('orders')"><b>👕 Orders</b><p>Uniform + Student Card</p></div>
+<div class="box" onclick="showSec('pickup')"><b>🛡️ Safe Pick-Up</b><p>Who can fetch my child</p></div>
+<div class="darkBox" onclick="showSec('emergency')"><b>🚑 Emergency + Medical</b><p>Teacher / office only</p></div>
+<div class="box" onclick="showSec('chat')"><b>💬 Chat Mahala - FREE</b><p>Parent • Teacher • Student</p></div>
+
+<div id="sec-register" class="hidden"><h2 style="margin-top:16px">Register My Child</h2>
+<input id="cname" placeholder="Child full name"><input id="cclass" placeholder="Class e.g. Grade 1A">
+<select id="schoolSel"></select>
+<input id="pname" placeholder="Parent name"><input id="pphone" placeholder="Parent phone">
+<button class="btn" onclick="saveChild()">Save My Child</button></div>
+
+<div id="sec-child" class="hidden"><h2 style="margin-top:16px">🟢 My Child</h2><p id="scanInfo"></p>
+<button class="btn" onclick="alert('Sick Today sent')">🤒 Sick Today / Not Coming</button>
+<button class="btn btnRed" onclick="sos()">🆘 SOS</button></div>
+
+<div id="sec-orders" class="hidden"><h2 style="margin-top:16px">👕 Orders</h2>
+<select id="item"><option>Shirt</option><option>Trouser</option><option>Dress</option><option>Jersey</option></select>
+<select id="size"><option>Size 5-6</option><option>Size 7-8</option><option>Small</option><option>Medium</option></select>
+<input id="qty" type="number" value="1"><button class="btn" onclick="order()">Order</button><div id="orderList"></div></div>
+
+<div id="sec-pickup" class="hidden"><h2 style="margin-top:16px">🛡️ Safe Pick-Up</h2>
+<input id="pickName" placeholder="Who can fetch?"><input id="pickRel" placeholder="Relationship">
+<button class="btn" onclick="savePickup()">Save</button></div>
+
+<div id="sec-emergency" class="hidden"><h2 style="margin-top:16px">🚑 Emergency + Medical</h2>
+<input id="emergPhone" placeholder="Emergency contact">
+<select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option><option>Other chronic disease</option></select>
+<textarea id="meds" placeholder="Medication, where kept, first aid instructions"></textarea>
+<button class="btn btnRed" onclick="saveMedical()">Save Medical</button></div>
+
+<div id="sec-chat" class="hidden"><h2 style="margin-top:16px">💬 Chat Mahala</h2>
+<div id="chatBox" style="height:180px;overflow:auto;background:#f0f2f5;padding:12px;border-radius:12px"></div>
+<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button></div>
+</div></div>
+<script src="app.js"></script><script>
+function showSec(id){['register','child','orders','pickup','emergency','chat'].forEach(x=>$('sec-'+x).classList.add('hidden'));$('sec-'+id).classList.remove('hidden');render()}
+async function saveChild(){let sc=schools.find(s=>s.phone==schoolSel.value);if(!sc)return alert('No approved school yet. School must register + owner approve first.');
+ let st={id:Date.now(),n:cname.value,c:cclass.value,s:sc.name,schoolPhone:sc.phone,pname:pname.value,pphone:pphone.value,active:0,emergency:'',medical:'',meds:'',pickup:''};
+ students.push(st);localStorage.setItem('myId',st.id);save('students',students);await api('/students','POST',st);alert('Registered. Waiting school activation');render()}
+async function update(s){save('students',students);await api('/students/'+s.id,'PATCH',s)}
+function saveMedical(){let s=myStudent();if(!s)return alert('Register child first');s.emergency=emergPhone.value;s.medical=medical.value;s.meds=meds.value;update(s);alert('Saved')}
+function savePickup(){let s=myStudent();if(!s)return alert('Register child first');s.pickup=pickName.value+' ('+pickRel.value+')';update(s);alert('Saved')}
+function order(){orders.push(item.value+' '+size.value+' x'+qty.value+' - UNPAID');save('orders',orders);render()}
+function sendChat(){if(chatInput.value){chatBox.innerHTML+='<p><b>Me:</b> '+chatInput.value+'</p>';chatInput.value=''}}
+function render(){let s=myStudent();if(s)childTop.innerText=s.n;
+ schoolSel.innerHTML=schools.filter(x=>x.active).map(x=>`<option value="${x.phone}">${x.name}</option>`).join('')||'<option value="">No approved school yet</option>';
+ let t=todayScans(),g=t.find(x=>x.code=='GATE_IN'),c=t.find(x=>x.code=='CLASS_IN'),o=t.find(x=>x.code=='GATE_OUT');
+ scanInfo.innerText=`Gate: ${g?g.time:'--'} Class: ${c?c.time:'--'} Left: ${o?o.time:'--'}`;
+ topStatus.innerText=c?'● In Class '+c.time:g?'⚠️ Gate Only '+g.time:'● Not Arrived';
+ orderList.innerHTML=orders.map(x=>'<p>'+x+'</p>').join('')}
+loadAll().then(render);
+</script></body></html>
