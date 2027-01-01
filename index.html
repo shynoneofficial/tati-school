@@ -1,139 +1,184 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Chat Mahala - Tati</title>
-<meta name="theme-color" content="#018F99">
+<title>Tati School Safe</title><meta name="theme-color" content="#102A43">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,sans-serif}
-body{background:#f6f3ee;display:flex;flex-direction:column;min-height:100dvh;padding-top:72px;padding-bottom:64px}
-body.chatOpen{overflow:hidden}
-#header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:3px solid #0a192f;position:fixed;top:0;left:0;right:0;background:#fff;z-index:5000}
-#header a{color:#111;text-decoration:none;font-weight:800;font-size:14px}
-#header b{font-size:16px}
-#header small{display:block;font-size:10px;color:#018F99;text-align:center}
-#header .satBig{font-size:22px}
-#topCard{background:#fff;margin:12px;border-radius:14px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-#topCard h2{font-size:20px}
-#topCard .satBig2{font-size:28px}
-#topCard p{font-size:13px;color:#667781;margin-top:6px;line-height:1.4}
-#netBadge{display:inline-flex;align-items:center;gap:10px;background:#f0f0f0;color:#999;padding:10px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-top:10px}
-.bars{display:inline-flex;align-items:flex-end;gap:4px;height:24px}
-.bars span{display:block;width:7px;border-radius:3px;background:#ccc}
-.bars span.on{background:#00c853}
-.bars span:nth-child(1){height:8px}.bars span:nth-child(2){height:12px}.bars span:nth-child(3){height:16px}.bars span:nth-child(4){height:20px}.bars span:nth-child(5){height:24px}
-#searchWrap{padding:0 12px 10px}
-#searchWrap input{width:100%;padding:11px 14px;border-radius:999px;border:1.5px solid #ddd;font-size:14px;outline:none;background:#fff}
-#addRow{padding:0 12px 10px;display:flex;gap:8px}
-#addRow button{flex:1;padding:11px;border:none;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer}
-#addNumberBtn{background:#0a192f;color:#fff}
-#autoLabel{padding:0 12px 6px;font-size:12px;color:#667781;font-weight:700}
-#infoBox{margin:0 12px 12px;background:#fff3cd;border:1px solid #ffd966;border-radius:12px;padding:12px;font-size:13px;line-height:1.5;color:#111}
-#list{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
-.person{background:#fff;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.08);color:#111}
-.person .av{width:48px;height:48px;border-radius:50%;background:#018F99;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.person b{font-size:15px}
-.person small{display:block;color:#667781;font-size:12px;margin-top:2px}
-.person .right{margin-left:auto;text-align:right;flex-shrink:0}
-.person .dot{width:10px;height:10px;border-radius:50%;background:#ccc;display:inline-block}
-#chatView{display:none;position:fixed;inset:0;top:0;left:0;right:0;bottom:0;width:100%;height:100dvh;background:#f6f3ee;z-index:20000;flex-direction:column;overflow:hidden}
-#chatHead{height:64px;min-height:64px;background:#fff;border-bottom:2px solid #0a192f;display:flex;align-items:center;gap:10px;padding:0 12px;flex-shrink:0}
-#chatHead button{border:none;background:#f0f2f5;padding:8px 12px;border-radius:999px;font-weight:800;cursor:pointer}
-#messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
-.bubble{max-width:80%;padding:9px 12px;font-size:15px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:pre-wrap;word-break:break-word}
-.user{align-self:flex-end;background:#d9fdd3}
-.other{align-self:flex-start;background:#fff}
-.bubble img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
-.bubble .fileBox{background:rgba(0,0,0,.06);border-radius:10px;padding:8px;margin-top:6px;font-size:13px}
-#inputBar{background:#f0f2f5;padding:8px;display:flex;gap:6px;flex-shrink:0;align-items:center;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-#inputBar input[type=text]{flex:1;padding:11px 14px;border-radius:999px;border:none;outline:none;font-size:15px}
-#inputBar button{width:46px;height:46px;border-radius:50%;border:none;background:#0a192f;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
-#attachBtn{background:#fff!important;color:#111!important;border:1px solid #ddd!important;font-size:20px!important}
-#addPopup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30000;align-items:center;justify-content:center;padding:20px}
-#addPopupInner{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:340px}
-#addPopupInner h3{font-size:17px;text-align:center}
-#addPopupInner p{font-size:13px;color:#667781;text-align:center;margin-top:6px;line-height:1.4}
-#addPopupInner input{width:100%;padding:11px;border:2px solid #0a192f;border-radius:10px;margin-top:10px;font-size:14px}
-#addPopupInner button{width:100%;padding:12px;border:none;border-radius:10px;background:#018F99;color:#fff;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}
-#bottomNav{position:fixed;left:0;right:0;bottom:0;height:64px;background:#fff;border-top:2px solid #0a192f;display:flex;z-index:9000}
-#bottomNav a,#bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#111;font-size:11px;font-weight:800;border:none;background:#fff;cursor:pointer}
-#bottomNav span.ic{font-size:20px;line-height:1}
-#bottomNav .mahalaIcon{font-size:28px!important;line-height:1}
-.meTodayCircle{width:32px;height:32px;border-radius:50%;background:#0a192f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;border:2.5px solid #018F99;outline:2px solid #fff;box-shadow:0 0 0 2px #018F99}
-#permScreen{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#fff;z-index:60000;overflow:hidden}
-#permScroll{height:100%;height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px;padding-bottom:120px}
-#permScreen h2{font-size:21px;text-align:center;margin:10px 0}
-#permScreen p{font-size:13px;color:#222;line-height:1.6}
-#permScreen button{margin-top:12px;width:100%;padding:14px;border:none;border-radius:12px;background:#018F99;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-#mainContent{display:none}
-#internetBar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-top:1px solid #eee}
-#internetBtn{flex:1;padding:10px;border-radius:999px;border:1.5px solid #018F99;background:#fff;color:#018F99;font-weight:800;font-size:13px;cursor:pointer}
-#internetBtn.on{background:#00c853;border-color:#00c853;color:#fff}
-#internetNote{font-size:11px;color:#999;text-align:center;padding:0 12px 6px;background:#fff}
+body{width:100%;min-height:100dvh;background:#fff;overflow-x:hidden;padding-top:72px}
+#header,#welcomeHeader{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px;border-bottom:3px solid #102A43;position:fixed;top:0;left:0;right:0;background:#fff;z-index:5000}
+#logo,.logo{width:52px;height:52px;border-radius:12px;background:#102A43;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;cursor:pointer}
+#childTop{text-align:center;line-height:1.3}
+#childTop b{font-size:15px}#childTop small{color:#16a34a;font-weight:800}
+#headerRight{display:flex;justify-content:flex-end;gap:6px;align-items:center}
+#alertsBtn{padding:7px 9px;font-size:12px;background:#fff;color:#102A43;border:1.5px solid #e53935;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.menuBtn{width:42px;height:42px;border:none;background:#fff;font-size:26px;font-weight:900;color:#102A43;cursor:pointer}
+.menu{position:fixed;top:76px;right:8px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:6000;min-width:190px;overflow:hidden}
+.menu button{display:block;width:100%;padding:14px;border:none;background:#fff;text-align:left;font-size:15px;font-weight:700;cursor:pointer}
+#blueLine{height:4mm;background:#102A43}
+#modeSwitch{display:flex;background:#f0f2f5;padding:6px;margin:10px 8px;border-radius:14px;gap:10px;overflow-x:auto;scrollbar-width:none}
+.modeBtn{padding:12px 14px;border-radius:10px;border:none;font-weight:800;font-size:14px;background:transparent;white-space:nowrap;cursor:pointer;color:#111;flex-shrink:0}
+.doubleBtn{display:flex;background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden;white-space:nowrap;flex-shrink:0}
+.doubleBtn a{padding:12px 16px;font-weight:800;font-size:14px;color:#111;cursor:pointer}
+.doubleBtn .divider{width:1px;background:#bbb;margin:8px 2px}
+#searchWrap{padding:0 12px 10px;display:flex;gap:6px;max-width:360px;margin-left:8px}
+#search{flex:1;padding:10px 12px;border-radius:999px;border:1.5px solid #ddd;font-size:14px;outline:none}
+#searchBtn{padding:10px 14px;border:none;border-radius:999px;background:#102A43;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.page{padding:12px;background:#f6f3ee;display:flex;flex-direction:column;gap:10px;min-height:70vh}
+.homeCard{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.08);width:100%}
+.homeCard h2{font-size:20px;margin-bottom:6px}
+.homeCard p{font-size:14px;color:#667781;line-height:1.4}
+.box{background:#f0f2f5;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
+.box b{color:#111;font-size:15px}.box p{margin-top:4px}
+.darkBox{background:#102A43;border-radius:12px;padding:14px;margin-top:10px;cursor:pointer}
+.darkBox b{color:#fff;font-size:15px}.darkBox p{color:#dbeafe;margin-top:4px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1.5px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;background:#102A43;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+.btnRed{background:#e53935}.btnGrey{background:#eee;color:#111}
+.bigBtn{padding:22px;font-size:19px;border-radius:14px}
+.hidden{display:none!important}
+.toggle{width:56px;height:32px;border-radius:999px;background:#ccc;border:none;position:relative;cursor:pointer;flex-shrink:0}
+.toggle:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:#16a34a}.toggle.on:after{left:28px}
+.req{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dot{color:#f59e0b;font-weight:900}
 </style></head><body>
-<div id="permScreen"><div id="permScroll">
-<div style="font-size:48px;text-align:center;width:100%">🛰️</div>
-<h2>Chat Mahala Permission — Please Read</h2>
-<p>To use Chat Mahala, we need your permission.<br><br>By tapping <b>I Agree - Allow</b>, you confirm:<br><br><b>1. What you allow:</b><br>You allow Chat Mahala to use <b>only</b> your Bluetooth and Wi-Fi signal to create a free network for Chat Mahala.<br><br><b>2. Your privacy:</b><br>Chat Mahala will <b>not</b> invade your privacy in any way. Chat Mahala will <b>not</b> access, read, copy, store, or share anything from your phone. No photos, no contacts, no messages, no files, no personal data, no airtime, no mobile data.<br><br><b>3. How it works:</b><br>Chat Mahala may turn Bluetooth and Wi-Fi on for a few seconds to create the network, then turn them off again. As long as you keep the Chat Mahala app, you stay part of the network, so the network stays strong for everyone.<br><br><b>4. Internet:</b><br>Chat Mahala works offline by default. It will not use your mobile data unless you yourself tap <b>Send with Internet</b>.<br><br><b>5. Your choice:</b><br>This permission is voluntary. If you do not want to be part of the network anymore, uninstall the app. Uninstalling stops all use.<br><br>You have read and understood this, and you give your free and clear permission.</p>
-<button onclick="allowMahala()">✅ I Agree - Allow</button>
-<button onclick="declineMahala()" style="background:#eee;color:#111">Decline</button>
+
+<div id="welcomeHeader">
+<div class="logo">T</div>
+<div style="text-align:center"><b>Tati School Safe</b><br><small style="color:#16a34a;font-weight:800">Welcome</small></div>
+<div id="headerRight"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div>
+</div>
+
+<div id="header" class="hidden">
+<div id="logo" onclick="show('home')">T</div>
+<div id="childTop"><b id="childNameTop">My Child</b><br><small>● Arrived 07:42</small></div>
+<div id="headerRight"><button id="alertsBtn" onclick="show('alerts')">🔔 School Alerts</button><button class="menuBtn" onclick="toggleMenu()">⋮</button></div>
+</div>
+
+<div id="menu" class="menu hidden">
+<button onclick="openOffice()">🏫 School Office</button>
+<button onclick="alert('Forgot PIN request sent to us')">🔑 Forgot PIN</button>
+<button onclick="alert('Help coming soon')">❓ Help</button>
+<button onclick="goWelcome()">🚪 Logout / Welcome</button>
+</div>
+
+<div id="parentChrome" class="hidden">
+<div id="blueLine"></div>
+<div id="modeSwitch">
+<button class="modeBtn" onclick="show('chat')">💬 Chat Mahala</button>
+<div class="doubleBtn"><a onclick="show('child')">🟢 My Child</a><div class="divider"></div><a onclick="show('orders')">👕 Orders</a></div>
+<button class="modeBtn" onclick="show('pickup')">🛡️ Pick-Up</button>
+<button class="modeBtn" onclick="show('teacher')">👩‍🏫 Teacher</button>
+</div>
+<div id="searchWrap"><input id="search" placeholder="🔍 Search school..."><button id="searchBtn">Search →</button></div>
+</div>
+
+<div class="page" id="welcome"><div class="homeCard">
+<h2>Welcome</h2><p>Who are you?</p>
+<button class="btn bigBtn" onclick="enterParent()">👨‍👩‍👧 I am Parent</button>
+<button class="btn bigBtn" onclick="enterStudent()">🎒 I am Student</button>
+<p style="margin-top:14px;text-align:center">School Office: tap ⋮ menu top right</p>
 </div></div>
-<div id="mainContent">
-<div id="header"><a href="./index.html">← Back</a><div><b><span class="satBig">🛰️</span> Chat Mahala</b><small>OFFLINE • ALWAYS CHAT MAHALA</small></div><span style="width:50px"></span></div>
-<div id="topCard">
-<h2><span class="satBig2">🛰️</span> Chat Mahala</h2>
-<p>Send messages <b>without internet</b>, <b>without data</b>, <b>without airtime</b>.<br>It might be a little bit slower, please be patient. 💜</p>
-<p style="margin-top:8px;font-size:12px;color:#111;background:#fff3cd;border:1px solid #ffd966;border-radius:10px;padding:8px">📎 You can send <b>photos, documents, voice & files</b>.<br>🎬 Videos: only <b>small videos up to 5 MB</b>. Videos over 5 MB cannot be sent.</p>
-<div id="netBadge"><span class="bars" id="netBars"><span></span><span></span><span></span><span></span><span></span></span> Chat Mahala Network <span id="netStatus" style="font-size:11px;font-weight:400">• Checking...</span></div>
-</div>
-<div id="searchWrap"><input id="searchInput" placeholder="🔍 Search people..." oninput="filterPeople()"></div>
-<div id="addRow"><button id="addNumberBtn" onclick="openAddPopup()">+ Add by Number</button><button onclick="document.getElementById('searchInput').focus()" style="background:#fff;border:1px solid #ddd;color:#111">🔍 Search</button></div>
-<div id="autoLabel">Your Chat Mahala chats:</div>
-<div id="infoBox">💜 <b>No internet? No problem.</b><br>Always Chat Mahala. Always Free.<br><b>Default = OFFLINE, zero data.</b> Worker sleeps unless you tap Send with Internet.</div>
-<div id="list"></div>
-<div style="text-align:center;padding:0 12px 12px;font-size:12px"><a href="#" onclick="showTermsAgain();return false" style="color:#018F99">📜 Terms - Chat Mahala Permission</a></div>
-</div>
-<div id="addPopup"><div id="addPopupInner"><h3>+ Add by Number</h3><p>Send to anyone, even if you don't have them saved.<br>Only the number is needed.</p><input id="addPhone" type="tel" placeholder="Phone number: 84 123 4567"><input id="addName" placeholder="Name (optional) - if you don't know it, leave it empty"><button onclick="saveNewPerson()">Add Person →</button><button onclick="closeAddPopup()" style="background:#eee;color:#111">Cancel</button></div></div>
-<div id="chatView">
-<div id="chatHead"><button onclick="closeChat()">← Back</button><b id="chatName">Chat</b><small style="color:#018F99;font-size:12px">OFFLINE • via Chat Mahala</small></div>
-<div id="messages"></div>
-<div id="internetBar"><button id="internetBtn" onclick="toggleInternet()">🌐 Send with Internet: OFF</button></div>
-<div id="internetNote">OFF = 100% offline, zero data. ON = uses Worker + your data, only because YOU tapped it.</div>
-<div id="inputBar"><button id="attachBtn" onclick="document.getElementById('fileInput').click()">📎</button><input type="file" id="fileInput" style="display:none" onchange="onFilePicked(event)"><input type="text" id="msgInput" placeholder="Type Chat Mahala message..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">✉️</button></div>
-</div>
-<nav id="bottomNav"><a href="./me-today.html"><span class="meTodayCircle">Me</span>Me Today</a><a href="./tati-cinema.html"><span class="ic">🎬</span>Films</a><a href="./mahala.html"><span class="ic mahalaIcon">🛰️</span>Chat Mahala<small style="font-size:8px;color:#018F99">OFFLINE</small></a><a href="./jobs.html"><span class="ic">💰</span>Jobs</a><a href="./index.html"><span class="ic">🔍</span>Search</a></nav>
+
+<div class="page hidden" id="student"><div class="homeCard">
+<h2>🎒 Student</h2><p id="studentName">My Timetable, I'm Safe, SOS</p>
+<div class="box"><b>📚 My Timetable</b><p>Today's lessons</p></div>
+<div class="box" onclick="alert('Im Safe sent to parent')"><b>✅ I'm Safe</b><p>Tell parent I arrived</p></div>
+<div class="box" onclick="show('chat')"><b>💬 Chat Mahala</b><p>Parent • Teacher • Student</p></div>
+<button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button>
+<button class="btn btnGrey" onclick="goWelcome()">Back</button>
+</div></div>
+
+<div class="page hidden" id="officeLogin"><div class="homeCard">
+<h2>🏫 School Office</h2><p>Office phone + PIN only</p>
+<input id="officePhone" placeholder="Office phone number">
+<input id="officePin" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN">
+<button class="btn" onclick="enterOffice()">Open School Office</button>
+<button class="btn btnGrey" onclick="goWelcome()">Back</button>
+</div></div>
+
+<div class="page hidden" id="office"><div class="homeCard">
+<h2>🏫 School Office</h2><p><span class="dot">●</span> New Requests waiting activation</p>
+<div id="requestList"></div>
+<button class="btn btnGrey" onclick="goWelcome()">Back</button>
+</div></div>
+
+<div class="page hidden" id="home"><div class="homeCard">
+<button class="btn" onclick="show('register')" style="margin-top:0">➕ Register My Child</button>
+<div class="box" onclick="show('child')"><b>🟢 My Child</b><p>Arrived, left, Sick Today, I'm Safe, SOS.</p></div>
+<div class="box" onclick="show('orders')"><b>👕 Orders</b><p>Uniform + Student Card. Pay at school.</p></div>
+<div class="box" onclick="show('pickup')"><b>🛡️ Safe Pick-Up</b><p>Who can fetch my child. Friend's home approval.</p></div>
+<div class="darkBox" onclick="show('emergency')"><b>🚑 Emergency + Medical</b><p>Asthma, allergy, medication. Teacher only, private.</p></div>
+<div class="box" onclick="show('chat')"><b>💬 Chat Mahala - FREE</b><p>Parent • Teacher • Student chat.</p></div>
+</div></div>
+
+<div class="page hidden" id="register"><div class="homeCard"><h2>Register My Child</h2>
+<input id="cname" placeholder="Child full name"><input id="cclass" placeholder="Class e.g. Grade 5B">
+<input id="school" placeholder="School name"><input id="pname" placeholder="Parent name">
+<input id="pphone" placeholder="Parent phone - live number">
+<button class="btn" onclick="saveChild()">Save My Child</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="child"><div class="homeCard"><h2>🟢 My Child</h2>
+<p><b id="childName">My Child</b><br>Arrived: 07:42 &nbsp; Left: --<br>Attendance: Present</p>
+<button class="btn" onclick="alert('Sick Today sent to teacher')">🤒 My Child Is Sick Today / Not Coming</button>
+<label style="display:block;margin-top:12px">Expected home time</label><input type="time" value="15:00">
+<button class="btn" onclick="alert('Im Safe sent to parent')">I'm Safe</button>
+<button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="orders"><div class="homeCard"><h2>👕 Orders</h2>
+<select id="item"><option>Shirt</option><option>Trouser</option><option>Dress</option><option>Jersey</option></select>
+<select id="size"><option>Size 5-6</option><option>Size 7-8</option><option>Size 9-10</option><option>Small</option><option>Medium</option></select>
+<input id="qty" type="number" value="1" min="1"><button class="btn" onclick="order('Uniform')">Order Uniform</button>
+<div id="orderList"></div><button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="pickup"><div class="homeCard"><h2>🛡️ Safe Pick-Up</h2>
+<input placeholder="Who can fetch my child?"><input placeholder="Relationship e.g. Aunt">
+<button class="btn" onclick="alert('Approved person saved')">Add Approved Person</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="emergency"><div class="homeCard"><h2>🚑 Emergency + Medical</h2>
+<input placeholder="Emergency contact - live number">
+<select id="medical"><option>No medical condition</option><option>Asthma</option><option>Allergy</option><option>Epilepsy</option><option>Diabetes</option></select>
+<textarea id="meds" placeholder="Medication: what, where kept, what teacher must do"></textarea>
+<button class="btn btnRed" onclick="alert('Saved, private to teacher')">Save Medical - Teacher Only</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="alerts"><div class="homeCard"><h2>🔔 School Alerts</h2>
+<div class="box"><b>School Alert</b><p>No alerts today</p></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="teacher"><div class="homeCard"><h2>👩‍🏫 Teacher</h2>
+<button class="btn" onclick="alert('Scanned IN')">📷 Scan QR Card IN / OUT</button>
+<textarea placeholder="Early closing / No water / Meeting..."></textarea>
+<button class="btn" onclick="alert('Alert sent')">Send Alert</button>
+<div id="teacherOrders"></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="chat"><div class="homeCard"><h2>💬 Chat Mahala</h2>
+<div id="chatBox" style="height:200px;overflow:auto;background:#f0f2f5;padding:12px;border-radius:12px;margin-top:10px"></div>
+<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
 <script>
-var WORKER_URL="https://tati-mahala-worker.dilemahluza.workers.dev";
-var internetMode=false;
-var PEOPLE=[];
-try{var savedPeople=JSON.parse(localStorage.getItem("mahala_people")||"[]");if(savedPeople.length){PEOPLE=savedPeople}}catch(e){}
-var currentPerson=null;
-function updateBars(level){var bars=document.getElementById("netBars").children;for(var i=0;i<bars.length;i++){bars[i].className=i<level?"on":""}var badge=document.getElementById("netBadge");var st=document.getElementById("netStatus");if(level===0){badge.style.background="#f0f0f0";badge.style.color="#999";st.textContent="• Checking..."}else{badge.style.background="#e8f5e9";badge.style.color="#018F99";st.textContent="• No data needed"}}
-function savePeople(){try{localStorage.setItem("mahala_people",JSON.stringify(PEOPLE))}catch(e){}}
-function renderPeople(f){var list=document.getElementById("list");var q=(f||"").toLowerCase();var fl=PEOPLE.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||(p.phone||"").indexOf(q)>-1});if(!fl.length){list.innerHTML="<p style='text-align:center;color:#999;font-size:13px'>No people yet.<br>Tap <b>+ Add by Number</b> to add someone real.</p>";return}list.innerHTML=fl.map(function(p){return "<div class='person' onclick='openChat("+PEOPLE.indexOf(p)+")'><div class='av'>"+p.initial+"</div><div><b>"+p.name+"</b><small>"+(p.last||"")+"</small></div><div class='right'><span class='dot'></span></div></div>"}).join("")}
-function filterPeople(){renderPeople(document.getElementById("searchInput").value)}
-function openChat(i){currentPerson=PEOPLE[i];document.getElementById("chatName").textContent=currentPerson.name;document.getElementById("chatView").style.display="flex";document.body.classList.add("chatOpen");var msgs=document.getElementById("messages");msgs.innerHTML="";var key="mahala_"+currentPerson.phone;var saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){saved=[]}if(saved.length){saved.forEach(function(m){if(m.file){addFileBubble(m.file,m.fileName,m.fileType,m.type)}else{addBubble(m.text,m.type)}})}else{addBubble("This is the start of your Chat Mahala chat.","other")}msgs.scrollTop=msgs.scrollHeight}
-function closeChat(){document.getElementById("chatView").style.display="none";document.body.classList.remove("chatOpen")}
-function addBubble(t,ty){var b=document.createElement("div");b.className="bubble "+ty;b.textContent=t;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
-function addFileBubble(dataUrl,name,type,ty){var b=document.createElement("div");b.className="bubble "+ty;var html="📎 <b>"+name+"</b>";if(type&&type.indexOf("image/")===0){html+="<img src='"+dataUrl+"'>"}else if(type&&type.indexOf("video/")===0){html+="<video controls style='max-width:100%;border-radius:10px;margin-top:6px'><source src='"+dataUrl+"'></video>"}else if(type&&type.indexOf("audio/")===0){html+="<audio controls style='width:100%;margin-top:6px' src='"+dataUrl+"'></audio>"}else{html+="<div class='fileBox'>📄 File ready</div>"}b.innerHTML=html;document.getElementById("messages").appendChild(b);document.getElementById("messages").scrollTop=document.getElementById("messages").scrollHeight}
-function saveMsg(t,ty){if(!currentPerson)return;var k="mahala_"+currentPerson.phone;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({text:t,type:ty});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
-function saveFileMsg(dataUrl,name,type){if(!currentPerson)return;var k="mahala_"+currentPerson.phone;var s=[];try{s=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){s=[]}s.push({file:dataUrl,fileName:name,fileType:type,type:"user"});try{localStorage.setItem(k,JSON.stringify(s))}catch(e){}}
-function sendMsg(){var inp=document.getElementById("msgInput");var t=inp.value.trim();if(!t)return;addBubble(t,"user");saveMsg(t,"user");inp.value="";if(internetMode){sendViaWorker(t)}else{queueOfflineHop(t)}}
-function formatMB(b){return (b/1024/1024).toFixed(1)+" MB"}
-function onFilePicked(e){var f=e.target.files[0];if(!f)return;if(f.type.indexOf("video/")===0 && f.size>5*1024*1024){alert("❌ Video too big: "+formatMB(f.size)+"\n\nOnly videos up to 5 MB can be sent on Chat Mahala.\nPlease send a smaller video, or send a photo instead.");e.target.value="";return}var reader=new FileReader();reader.onload=function(ev){var url=ev.target.result;addFileBubble(url,f.name,f.type,"user");saveFileMsg(url,f.name,f.type)};reader.readAsDataURL(f);e.target.value=""}
-function openAddPopup(){document.getElementById("addPopup").style.display="flex"}
-function closeAddPopup(){document.getElementById("addPopup").style.display="none"}
-function saveNewPerson(){var ph=document.getElementById("addPhone").value.trim();var n=document.getElementById("addName").value.trim();if(!ph){alert("Please type the phone number. Name is optional.");return}if(!n){n=ph}var init=n.charAt(0).toUpperCase();PEOPLE.push({name:n,last:"Tap to chat • via Chat Mahala",initial:init,online:false,phone:ph});savePeople();renderPeople("");closeAddPopup();document.getElementById("addName").value="";document.getElementById("addPhone").value="";openChat(PEOPLE.length-1)}
-function checkPerm(){try{if(localStorage.getItem("mahala_perm")==="allowed"){document.getElementById("permScreen").style.display="none";document.getElementById("mainContent").style.display="block"}else{document.getElementById("permScreen").style.display="block";document.getElementById("mainContent").style.display="none";document.getElementById("permScroll").scrollTop=0}}catch(e){document.getElementById("permScreen").style.display="block";document.getElementById("mainContent").style.display="none"}}
-function showTermsAgain(){document.getElementById("mainContent").style.display="none";var s=document.getElementById("permScreen");s.style.display="block";document.getElementById("permScroll").scrollTop=0}
-function declineMahala(){alert("You declined. You cannot use Chat Mahala without agreeing. You can use other pages of the app.");window.location.href="./index.html"}
-async function allowMahala(){try{localStorage.setItem("mahala_perm","allowed")}catch(e){}try{if(navigator.bluetooth){await navigator.bluetooth.requestDevice({acceptAllDevices:true})}}catch(e){}document.getElementById("permScreen").style.display="none";document.getElementById("mainContent").style.display="block";window.scrollTo(0,0)}
-function queueOfflineHop(text){try{var q=JSON.parse(localStorage.getItem("mahala_outbox")||"[]");q.push({to:currentPerson?currentPerson.phone:"",text:text,time:Date.now()});localStorage.setItem("mahala_outbox",JSON.stringify(q))}catch(e){}tryHopSilently();addBubble("⏳ Chat Mahala: saved offline. Will hop when next Chat Mahala phone is near. No data used.","other")}
-async function tryHopSilently(){try{if(navigator.bluetooth && localStorage.getItem("mahala_perm")==="allowed"){console.log("Chat Mahala: trying silent hop...")}}catch(e){}setTimeout(function(){console.log("Chat Mahala: hop window closed, BT/WiFi off again")},5000)}
-function toggleInternet(){internetMode=!internetMode;var btn=document.getElementById("internetBtn");if(internetMode){if(!confirm("⚠️ Use your DATA?\n\nYou are about to use internet + Worker to send faster.\nThis will use your data.\n\nTap OK to turn ON Send with Internet, Cancel to stay OFFLINE.")){internetMode=false;return}btn.textContent="🌐 Send with Internet: ON - using data";btn.classList.add("on");addBubble("🌐 Internet ON - Worker awake. Next messages will use data because YOU tapped it.","other");loadInternetMessages()}else{btn.textContent="🌐 Send with Internet: OFF";btn.classList.remove("on");addBubble("🛰️ Back to OFFLINE. Zero data. Worker sleeping again.","other")}}
-async function sendViaWorker(text){try{await fetch(WORKER_URL+"/api/send-internet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"Me",text:text,to:currentPerson?currentPerson.phone:"everyone"})})}catch(e){addBubble("❌ No internet. Message saved offline. Turn OFF Internet button to hop offline.","other")}}
-async function loadInternetMessages(){try{var r=await fetch(WORKER_URL+"/api/internet-messages");var msgs=await r.json();msgs.forEach(function(m){addBubble(m.name+": "+m.text,"other")})}catch(e){}}
-checkPerm();
-renderPeople("");
-updateBars(0);
-</script>
-</body></html>
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+const pages=['welcome','student','officeLogin','office','home','register','child','orders','pickup','emergency','alerts','teacher','chat'];
+function show(id){pages.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');menu.classList.add('hidden');window.scrollTo(0,0);renderOrders();renderRequests()}
+function toggleMenu(){menu.classList.toggle('hidden')}
+function setChrome(parent){header.classList.toggle('hidden',!parent);parentChrome.classList.toggle('hidden',!parent);welcomeHeader.classList.toggle('hidden',parent)}
+function goWelcome(){setChrome(false);show('welcome')}
+function enterParent(){setChrome(true);show('home')}
+function enterStudent(){setChrome(false);show('student')}
+function openOffice(){setChrome(false);show('officeLogin')}
+function enterOffice(){if(officePin.value.length!=4)return alert('Enter 4-digit PIN');show('office')}
+function saveChild(){localStorage.setItem('child',JSON.stringify({n:cname.value,c:cclass.value,s:school.value,active:false}));childName.innerText=cname.value;childNameTop.innerText=cname.value;alert('Child saved. Waiting School Office activation');show('home')}
+function renderRequests(){let s=JSON.parse(localStorage.getItem('child')||'null');requestList.innerHTML=s?`<div class="box req"><div><b>${s.n}</b><p>${s.c} ${s.active?'• Activated ✅':'• <span class=dot>● Waiting</span>'}</p></div><button class="toggle ${s.active?'on':''}" onclick="activate(this)"></button></div>`:'<div class="box"><b>No new requests</b><p>Parent must register first</p></div>'}
+function activate(btn){let s=JSON.parse(localStorage.getItem('child'));if(!s.active&&!confirm('Paid? Activate '+s.n+'?'))return;s.active=!s.active;localStorage.setItem('child',JSON.stringify(s));renderRequests();if(s.active)alert('Activated. Parent app unlocked')}
+function order(t){orders.push(`Uniform: ${item.value} ${size.value} x${qty.value} - UNPAID`);localStorage.setItem('orders',JSON.stringify(orders));renderOrders()}
+function renderOrders(){let h=orders.map((o,i)=>`<p style="margin-top:8px">${o} <button onclick="paid(${i})">PAID</button></p>`).join('');orderList.innerHTML=h;teacherOrders.innerHTML=h}
+function paid(i){orders[i]=orders[i].replace('UNPAID','PAID ✅');localStorage.setItem('orders',JSON.stringify(orders));renderOrders()}
+function sos(){navigator.geolocation.getCurrentPosition(p=>alert('SOS: '+p.coords.latitude+','+p.coords.longitude),()=>alert('SOS sent'))}
+function sendChat(){if(chatInput.value){chatBox.innerHTML+=`<p><b>Me:</b> ${chatInput.value}</p>`;chatInput.value=''}}
+let s=JSON.parse(localStorage.getItem('child')||'null');if(s){childName.innerText=s.n;childNameTop.innerText=s.n}
+</script></body></html>
