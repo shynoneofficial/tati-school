@@ -1,22 +1,72 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student</title><link rel="stylesheet" href="style.css">
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script></head><body>
-<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b>Student</b></div><div style="text-align:right"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></header>
-<div id="menu" class="menu hidden"><a href="office.html">🏫 School Office</a><a href="index.html">🚪 Welcome</a></div>
-<div class="page"><div class="card"><h2>🎒 Student</h2><p id="scanStatus">Not scanned today</p>
-<button class="btn btnGreen bigBtn" onclick="openScanner()">📷 Scan Gate / Classroom</button>
-<div id="reader"></div><p id="scanMsg" style="font-weight:800;margin-top:8px"></p>
-<div class="box"><b>📚 My Timetable</b><p>Today's lessons</p></div>
-<div class="box" onclick="alert('Im Safe sent to parent')"><b>✅ I'm Safe</b></div>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Tati School Safe</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<style>#cam{width:100%;border-radius:12px;margin-top:10px;background:#000}.lesson{display:flex;justify-content:space-between}</style></head><body>
+<div id="header"><a id="logo" href="index.html">T</a>
+<div id="childTop"><b id="childNameTop">Student</b><br><small id="topStatus">● Not Scanned</small></div>
+<div id="headerRight"><button id="alertsBtn" onclick="show('alerts')"><span class="ic">🔔</span> School Alerts</button></div></div>
+<div id="blueLine"></div>
+<div id="modeSwitch"><button class="modeBtn" onclick="show('chat')">💬 Chat Mahala</button>
+<div class="doubleBtn"><a onclick="show('timetable')">📚 Timetable</a><div class="divider"></div><a onclick="show('home')">📷 Scan</a></div>
+<button class="modeBtn" onclick="show('alerts')">🔔 Notifications</button>
+<button class="modeBtn" onclick="show('teacher')">👩‍🏫 Teacher</button></div>
+<div id="searchWrap"><input id="search" placeholder="🔍 Search school..."><button id="searchBtn">Search →</button></div>
+
+<div class="page" id="home"><div class="homeCard"><h2>🎒 Student</h2><p id="scanStatus">Not scanned today</p>
+<button class="btn btnGreen bigBtn" onclick="startScanner()">📷 Scan Gate / Classroom</button>
+<video id="cam" class="hidden" playsinline muted autoplay></video><canvas id="canvas" class="hidden"></canvas>
+<p id="scanMsg" style="font-weight:800;margin-top:8px"></p>
+<button id="stopBtn" class="btn btnGrey hidden" onclick="stopScanner()">Stop Camera</button>
+<div class="box" onclick="show('timetable')"><b>📚 My Timetable</b><p>Today's lessons</p></div>
+<div class="box" onclick="show('alerts')"><b>🔔 School Notifications</b><p id="alertPreview">No notifications</p></div>
+<div class="box" onclick="alert('Im Safe sent to parent')"><b>✅ I'm Safe</b><p>Tell parent I arrived</p></div>
 <button class="btn btnRed" onclick="sos()">🆘 SOS - Send Location</button>
-<a class="btn btnGrey" href="index.html">Back</a></div></div>
+</div></div>
+
+<div class="page hidden" id="timetable"><div class="homeCard"><h2>📚 My Timetable</h2><p id="ttClass"></p><div id="ttList"></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="alerts"><div class="homeCard"><h2>🔔 School Alerts</h2><div id="alertList"></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="teacher"><div class="homeCard"><h2>👩‍🏫 Teacher</h2>
+<div class="box" onclick="show('chat')"><b>Chat Teacher</b><p>Chat Mahala</p></div>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
+<div class="page hidden" id="chat"><div class="homeCard"><h2>💬 Chat Mahala</h2><p>FREE • Parent • Teacher • Student</p>
+<div id="chatBox" style="height:200px;overflow:auto;background:#f0f2f5;padding:12px;border-radius:12px;margin-top:10px"></div>
+<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button>
+<button class="btn btnGrey" onclick="show('home')">Back</button></div></div>
+
 <script src="app.js"></script><script>
-let qr=null;
-async function openScanner(){scanMsg.innerText='Starting camera...';try{qr=new Html5Qrcode('reader');await qr.start({facingMode:'environment'},{fps:10,qrbox:240},onScan,()=>{});scanMsg.innerText='Camera ON'}catch(e){scanMsg.innerText='Camera blocked. Allow permission.'}}
+const pages=['home','timetable','alerts','teacher','chat'];
+function show(id){pages.forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');window.scrollTo(0,0);render()}
+let stream=null,scanning=false;
+async function startScanner(){scanMsg.innerText='Opening camera...';
+ if(!navigator.mediaDevices)return scanMsg.innerText='Open in Chrome browser, not WhatsApp.';
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+ cam.srcObject=stream;cam.classList.remove('hidden');stopBtn.classList.remove('hidden');await cam.play();
+ scanning=true;scanMsg.innerText='Camera ON - point at QR';requestAnimationFrame(tick);
+ }catch(e){scanMsg.innerText='Camera error: '+e.name+' Allow camera in Chrome site settings.'}}
+function stopScanner(){scanning=false;if(stream)stream.getTracks().forEach(t=>t.stop());cam.classList.add('hidden');stopBtn.classList.add('hidden')}
+function tick(){if(!scanning)return;
+ if(cam.readyState==cam.HAVE_ENOUGH_DATA){canvas.width=cam.videoWidth;canvas.height=cam.videoHeight;
+ let ctx=canvas.getContext('2d');ctx.drawImage(cam,0,0);
+ let qr=jsQR(ctx.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);
+ if(qr&&qr.data)return onScan(qr.data)}
+ requestAnimationFrame(tick)}
 async function onScan(text){let code=text.trim().toUpperCase().replace('TATI:','');
- if(!['GATE_IN','CLASS_IN','CLASS_OUT','GATE_OUT'].includes(code)){scanMsg.innerText='Wrong QR';return}
- try{await qr.stop()}catch(e){}
- let sc={studentId:localStorage.getItem('myId'),code,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),date:new Date().toDateString()};
+ if(!['GATE_IN','CLASS_IN','CLASS_OUT','GATE_OUT'].includes(code)){scanMsg.innerText='Wrong QR: '+text;requestAnimationFrame(tick);return}
+ stopScanner();let sc={studentId:localStorage.getItem('myId'),code,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),date:new Date().toDateString()};
  scans.push(sc);save('scans',scans);await api('/scans','POST',sc);alert('✅ '+code.replace('_',' ')+' '+sc.time);render()}
-function render(){let t=todayScans(),l=t[t.length-1];scanStatus.innerText=l?'Last scan: '+l.code.replace('_',' ')+' '+l.time:'Not scanned today'}
-render();
+function sendChat(){if(chatInput.value){chatBox.innerHTML+='<p><b>Me:</b> '+chatInput.value+'</p>';chatInput.value=''}}
+function render(){let me=myStudent();if(me)childNameTop.innerText=me.n;
+ let t=todayScans(),l=t[t.length-1];
+ scanStatus.innerText=l?'Last scan: '+l.code.replace('_',' ')+' '+l.time:'Not scanned today';
+ topStatus.innerText=l?'● '+l.code.replace('_',' ')+' '+l.time:'● Not Scanned';
+ let tt=load('timetable',null);ttClass.innerText=me?me.c+' • '+me.s:'';
+ let lessons=tt&&me&&tt[me.c]?tt[me.c]:[{time:'07:30',subject:'Mathematics'},{time:'08:30',subject:'Portuguese'},{time:'09:30',subject:'Break'},{time:'10:00',subject:'English'},{time:'11:00',subject:'Natural Science'}];
+ ttList.innerHTML=lessons.map(x=>`<div class="box lesson"><b>${x.subject}</b><p>${x.time}</p></div>`).join('')+(tt?'':'<p style="margin-top:8px">Demo timetable. School will upload real one.</p>');
+ let a=load('alerts',[]);alertPreview.innerText=a.length?a[0].text:'No notifications';
+ alertList.innerHTML=a.length?a.map(x=>`<div class="box"><b>🏫 ${x.school||'School'}</b><p>${x.text}</p><p>${x.time||''}</p></div>`).join(''):'<div class="box"><b>School Alert</b><p>No alerts today</p></div>'}
+loadAll().then(render);
 </script></body></html>
