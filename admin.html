@@ -1,9 +1,13 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner Admin</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b>Owner Admin</b></div><div></div></header>
-<div class="page" id="loginPage"><div class="card">
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Owner Admin</title><link rel="stylesheet" href="style.css">
+<style>.menuBtn{width:42px;height:42px;border:none;background:#fff;font-size:26px;font-weight:900;color:#102A43;cursor:pointer}</style></head><body>
+<div id="header"><a id="logo" href="index.html">T</a>
+<div id="childTop"><b>Owner Admin</b><br><small>Private</small></div>
+<div id="headerRight"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></div>
+<div id="menu" class="menu hidden"><a href="index.html">🚪 Welcome</a><a href="office.html">🏫 School Office</a></div>
+<div class="page" id="loginPage"><div class="homeCard">
 <input id="pin" type="password" inputmode="numeric" placeholder="Owner PIN">
 <button class="btn" onclick="login()">Enter</button><a class="btn btnGrey" href="index.html">Back</a></div></div>
-<div class="page hidden" id="listPage"><div class="card"><h2>🏫 Schools</h2><div id="list"></div></div></div>
+<div class="page hidden" id="listPage"><div class="homeCard"><h2>🏫 Schools</h2><div id="list"></div></div></div>
 <script src="app.js"></script><script>
 async function login(){if(pin.value!=ADMIN_PIN)return alert('Wrong owner PIN');await loadAll();loginPage.classList.add('hidden');listPage.classList.remove('hidden');render()}
 function render(){list.innerHTML=schools.length?schools.map(sc=>`<div class="box req"><div><b>${sc.name}</b><p>${sc.phone} • ${sc.principal||''} ${sc.active?'• ✅ Approved':'• <span class=dot>● Pending</span>'}</p></div><button class="toggle ${sc.active?'on':''}" onclick="approve('${sc.phone}')"></button></div>`).join(''):'<div class="box"><b>No schools registered</b></div>'}
