@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>School Office</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html">T</a><div style="text-align:center"><b id="headTitle">School Office</b></div><div style="text-align:right"><button class="menuBtn" onclick="toggleMenu()">⋮</button></div></header>
+<div id="menu" class="menu hidden"><a href="index.html">🚪 Welcome</a><button onclick="logout()">Logout School</button></div>
+
+<div class="page" id="loginPage"><div class="card">
+<input id="loginPhone" inputmode="tel" placeholder="School phone number">
+<input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN">
+<button class="btn" onclick="login()">Enter</button>
+<button class="btn btnGrey" onclick="showCreate()">Create School Account</button>
+<a class="btn btnGrey" href="index.html">Back</a></div></div>
+
+<div class="page hidden" id="createPage"><div class="card"><h2>Create School Account</h2>
+<input id="scName" placeholder="School name">
+<input id="scPhone" inputmode="tel" placeholder="Office phone number">
+<input id="scPrincipal" placeholder="Principal name">
+<input id="scPin" type="password" inputmode="numeric" maxlength="4" placeholder="Create 4-digit PIN">
+<button class="btn" onclick="createSchool()">Register School</button>
+<button class="btn btnGrey" onclick="showLogin()">Back to Login</button></div></div>
+
+<div class="page hidden" id="dashPage"><div class="card"><h2>🏫 School Dashboard</h2><p id="dashSchool"></p>
+<div class="stats"><div class="stat"><b id="stClass">0</b><small>🟢 In Class</small></div><div class="stat"><b id="stGate">0</b><small>⚠️ Gate Only</small></div><div class="stat"><b id="stLeft">0</b><small>🚪 Left</small></div></div>
+<div class="tabs"><button onclick="tab('Pending')">● Pending</button><button onclick="tab('Classes')">🎓 Classes</button><button onclick="tab('Scans')">📷 Scans</button><button onclick="tab('Qr')">🖨️ QR</button></div>
+<input id="search" placeholder="🔍 Search student name..." oninput="render()">
+<div id="tabPending"></div><div id="tabClasses" class="hidden"></div>
+<div id="tabScans" class="hidden"><div id="scanList"></div></div>
+<div id="tabQr" class="hidden"><div class="qrGrid">
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:GATE_IN"><p><b>GATE IN</b></p></div>
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:CLASS_IN"><p><b>CLASS IN</b></p></div>
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:CLASS_OUT"><p><b>CLASS OUT</b></p></div>
+<div><img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TATI:GATE_OUT"><p><b>GATE OUT</b></p></div>
+</div></div></div></div>
+
+<div class="page hidden" id="profilePage"><div class="card"><h2 id="prName"></h2><p id="prClass"></p>
+<div class="box"><b>👨‍👩‍👧 Parent</b><p id="prParent"></p></div>
+<div class="darkBox"><b>🚑 Emergency / First Aid</b><p id="prMedical"></p></div>
+<div class="box"><b>🛡️ Pick-Up</b><p id="prPickup"></p></div>
+<div class="box req"><div><b>Activated / Paid</b></div><button id="prToggle" class="toggle" onclick="activateProfile()"></button></div>
+<button class="btn btnGrey" onclick="backDash()">Back to Dashboard</button></div></div>
+
+<script src="app.js"></script><script>
+let currentClass='',profileId=null;
+function hideAll(){['loginPage','createPage','dashPage','profilePage'].forEach(x=>$(x).classList.add('hidden'))}
+function showLogin(){hideAll();$('loginPage').classList.remove('hidden')}
+function showCreate(){hideAll();$('createPage').classList.remove('hidden')}
+async function createSchool(){
+ if(!scName.value||!scPhone.value||scPin.value.length!=4)return alert('Fill school, phone, 4-digit PIN');
+ if(schools.find(s=>s.phone==scPhone.value))return alert('Phone already registered');
+ let sc={id:Date.now(),name:scName.value,phone:scPhone.value,principal:scPrincipal.value,pin:scPin.value,active:0};
+ schools.push(sc);save('schools',schools);await api('/schools','POST',sc);
+ alert('School registered. Waiting owner approval.');showLogin()}
+async function login(){await loadAll();
+ let sc=schools.find(s=>s.phone==loginPhone.value);
+ if(!sc)return alert('School not found. Create account first.');
+ if(sc.pin!=loginPin.value)return alert('Wrong PIN');
+ if(!sc.active)return alert('● Pending owner approval. Dashboard locked.');
+ localStorage.setItem('schoolPhone',sc.phone);openDash()}
+function logout(){localStorage.removeItem('schoolPhone');showLogin()}
+function openDash(){hideAll();$('dashPage').classList.remove('hidden');let sc=loggedSchool();dashSchool.innerText=sc.name+' • '+sc.phone;headTitle.innerText=sc.name;render()}
+function backDash(){openDash()}
+function tab(t){['Pending','Classes','Scans','Qr'].forEach(x=>$('tab'+x).classList.add('hidden'));$('tab'+t).classList.remove('hidden');render()}
+function myStudents(){let sc=loggedSchool();return students.filter(s=>s.schoolPhone==sc.phone||s.s==sc.name)}
+function row(s){return `<div class="box req" onclick="openProfile(${s.id})"><div><b>${s.n}</b><p>${s.c} • ${s.pphone||''} ${s.active?'• ✅':'• <span class=dot>● Pending</span>'}</p></div><button class="toggle ${s.active?'on':''}" onclick="event.stopPropagation();activate(${s.id})"></button></div>`}
+function render(){if(!loggedSchool())return;let q=search.value.toLowerCase(),list=myStudents().filter(s=>s.n.toLowerCase().includes(q));
+ tabPending.innerHTML=list.filter(s=>!s.active).map(row).join('')||'<div class="box"><b>No pending students</b></div>';
+ let classes=[...new Set(myStudents().filter(s=>s.active).map(s=>s.c))].sort();
+ tabClasses.innerHTML=(classes.map(c=>`<div class="box" onclick="currentClass='${c}';render()"><b>🎓 ${c}</b><p>${myStudents().filter(s=>s.active&&s.c==c).length} students</p></div>`).join('')||'<div class="box"><b>No activated students</b></div>')
+ +(currentClass?`<h3 style="margin-top:14px">${currentClass}</h3>`+list.filter(s=>s.active&&s.c==currentClass).map(row).join(''):'');
+ let t=todayScans();scanList.innerHTML=t.length?t.slice().reverse().map(s=>`<div class="box"><b>${s.code.replace('_',' ')}</b><p>${s.time}</p></div>`).join(''):'<div class="box"><b>No scans today</b></div>';
+ stClass.innerText=t.find(s=>s.code=='CLASS_IN')?1:0;stGate.innerText=t.find(s=>s.code=='GATE_IN')&&!t.find(s=>s.code=='CLASS_IN')?1:0;stLeft.innerText=t.find(s=>s.code=='GATE_OUT')?1:0}
+async function activate(id){let s=students.find(x=>x.id==id);if(!s.active&&!confirm('Paid? Activate '+s.n+'?'))return;s.active=s.active?0:1;save('students',students);await api('/students/'+id,'PATCH',s);render()}
+function openProfile(id){profileId=id;let s=students.find(x=>x.id==id);hideAll();profilePage.classList.remove('hidden');
+ prName.innerText=s.n;prClass.innerText=s.c+' • '+s.s;prParent.innerText=(s.pname||'')+'\n'+(s.pphone||'');
+ prMedical.innerText='Emergency: '+(s.emergency||'-')+'\nCondition: '+(s.medical||'None')+'\nMedication / First Aid: '+(s.meds||'-');
+ prPickup.innerText=s.pickup||'-';prToggle.className='toggle '+(s.active?'on':'')}
+async function activateProfile(){await activate(profileId);openProfile(profileId)}
+loadAll().then(()=>{if(loggedSchool()&&loggedSchool().active)openDash()});
+</script></body></html>
